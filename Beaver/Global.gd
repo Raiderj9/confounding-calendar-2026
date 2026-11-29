@@ -6,6 +6,8 @@ signal connection_made
 @export var heldWire : Node
 @export var plugSlots := Array()
 @export var plugs := Array()
+@export var undo_controller : Node
+@export var tape : Node
 @export var curNode : int = 1
 
 
@@ -23,6 +25,8 @@ func _ready() -> void:
 func initialize():
 	plugSlots = get_tree().get_nodes_in_group("Slots")
 	plugs = get_tree().get_nodes_in_group("Plug")
+	undo_controller = get_tree().get_first_node_in_group("Undo")
+	tape = get_tree().get_first_node_in_group("Tape")
 
 
 # UNDO SYSTEM

@@ -31,10 +31,12 @@ func _physics_process(delta: float) -> void:
 func lockPlug(plug, recordUndo := false) -> void:
 	if recordUndo:
 		Global.connection_made.emit()
+		
+	plug.remove_from_group("Slots")
+	Global.plugSlots = get_tree().get_nodes_in_group("Slots")
 
-	Global.plugSlots.erase(plug)
-
-	var shiftPos = plug.global_position + Vector2(7, 0)
+	var shiftPos = plug.global_position + Vector2(-9, 1)
+	$Banana.visible = false
 	global_position = shiftPos
 	conNode = plug.nodeNum
 	conRight = plug.isRight
@@ -42,10 +44,10 @@ func lockPlug(plug, recordUndo := false) -> void:
 
 func checkPlug() -> void:
 	for s in Global.plugSlots:
-		var shiftPos = s.global_position + Vector2(7, 0)
+		var shiftPos = s.global_position #+ Vector2(7, 0)
 		var dis = global_position.distance_squared_to(shiftPos)
 
-		if dis < 300:
+		if dis < 30:
 			lockPlug(s, true)
 			Global.audio_player.play_plug_wire()
 			return
@@ -53,6 +55,8 @@ func checkPlug() -> void:
 func resetInteraction() -> void:
 	isPressed = false
 	isMouseIn = false
+	if not isLocked:
+		$Banana.visible = true
 
 func _on_mouse_entered() -> void:
 	isMouseIn = true

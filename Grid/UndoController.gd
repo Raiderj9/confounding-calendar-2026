@@ -10,6 +10,7 @@ var snapshots: Array = []
 
 func _ready() -> void:
 	Global.connection_made.connect(on_wire_connected)
+	tape = get_tree().get_first_node_in_group("Tape")
 	tape.tape_advancing.connect(on_advance_tape)
 
 func on_wire_connected():
@@ -21,6 +22,10 @@ func on_advance_tape():
 func move_tape():
 	if player.is_moving or player.is_dead or "goal" in player.get_collected_items():
 		return
+	
+	#tape.emit_signal("pressed")
+	#tape.pressed
+	#tape.emit_signal("pressed")
 	var result = tape.advance()
 	if result == -1:
 		print("Tape did not move")

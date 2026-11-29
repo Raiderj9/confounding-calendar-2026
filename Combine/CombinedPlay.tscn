@@ -1,21 +1,13 @@
-[gd_scene format=3 uid="uid://cv361fw2exk2w"]
+[gd_scene load_steps=38 format=3 uid="uid://cv361fw2exk2w"]
 
 [ext_resource type="Script" uid="uid://blo52ui7ck4ic" path="res://Combine/GameSetup.gd" id="1_vnjsm"]
 [ext_resource type="Script" uid="uid://bt4a18t8ow547" path="res://Grid/BackgroundController.gd" id="1_wcbfl"]
 [ext_resource type="Script" uid="uid://bgs4b1xeg2vmw" path="res://Utilities/ShakeEffect.gd" id="2_6hbfs"]
-[ext_resource type="Script" uid="uid://xyu5bje8nvjg" path="res://Beaver/plugNode.gd" id="2_7byba"]
+[ext_resource type="PackedScene" uid="uid://btfee1ac85fhy" path="res://ui.tscn" id="2_fqw1m"]
 [ext_resource type="Script" uid="uid://dtwnnlgx2k6ly" path="res://Utilities/WinText.gd" id="3_7byba"]
-[ext_resource type="Script" uid="uid://baghx372u3g6w" path="res://Beaver/NodeLight.gd" id="3_bt401"]
-[ext_resource type="Texture2D" uid="uid://535mcwvm1avb" path="res://Combine/Assets/arrow.png" id="3_k6j8k"]
 [ext_resource type="PackedScene" uid="uid://ba5nbu03yyvk5" path="res://Combine/BackgroundCircle.tscn" id="3_tcpmg"]
-[ext_resource type="Texture2D" uid="uid://2t3dtkwtkdtr" path="res://Combine/Assets/circle.png" id="5_lkrxk"]
-[ext_resource type="Script" uid="uid://6ldt6taxkjbr" path="res://Beaver/draw_line.gd" id="6_mxb8y"]
-[ext_resource type="Script" uid="uid://c0or52p81s25k" path="res://Beaver/drag_plug.gd" id="7_0ima3"]
-[ext_resource type="Texture2D" uid="uid://ef7ctjfi22ld" path="res://Combine/Assets/circle2.png" id="8_ldq6e"]
-[ext_resource type="Texture2D" uid="uid://ccnev8qxwrwaw" path="res://Combine/Assets/circle3.png" id="9_5626q"]
 [ext_resource type="Script" uid="uid://by8ax1om12rjy" path="res://Grid/BoardController.gd" id="10_n17h6"]
 [ext_resource type="Script" uid="uid://niithktukvrs" path="res://Grid/TileColor.gd" id="11_gkgex"]
-[ext_resource type="Script" uid="uid://4vmgqajfk4me" path="res://Beaver/buttonTape.gd" id="11_vnjsm"]
 [ext_resource type="PackedScene" uid="uid://jbdcx485v76e" path="res://Grid/GridTile.tscn" id="12_vnjsm"]
 [ext_resource type="Script" uid="uid://dfp6jjlu7gw51" path="res://Grid/PresetItem.gd" id="13_tcpmg"]
 [ext_resource type="PackedScene" uid="uid://dito5ifkk8v61" path="res://Grid/ItemScenes/KeyItem.tscn" id="14_fqw1m"]
@@ -36,33 +28,28 @@
 [ext_resource type="AudioStream" uid="uid://032bglhcvfcy" path="res://Sounds/lose_sfx.wav" id="30_felxp"]
 [ext_resource type="AudioStream" uid="uid://dupxvvf7227nr" path="res://Sounds/win_sfx.wav" id="31_u2s42"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_vnjsm"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_tx082"]
-radius = 23.654228
-
 [sub_resource type="Resource" id="Resource_2pjv3"]
 script = ExtResource("11_gkgex")
-background = Color(0.039215688, 0.039215688, 0.08627451, 1)
-foreground = Color(0.15294118, 0.16078432, 0.21960784, 1)
+background = Color(0.0392157, 0.0392157, 0.0862745, 1)
+foreground = Color(0.152941, 0.160784, 0.219608, 1)
 metadata/_custom_type_script = "uid://niithktukvrs"
 
 [sub_resource type="Resource" id="Resource_ls3q4"]
 script = ExtResource("11_gkgex")
-background = Color(0.039215688, 0.039215688, 0.08627451, 1)
-foreground = Color(0.972549, 0.8980392, 0.84313726, 1)
+background = Color(0.0392157, 0.0392157, 0.0862745, 1)
+foreground = Color(0.972549, 0.898039, 0.843137, 1)
 metadata/_custom_type_script = "uid://niithktukvrs"
 
 [sub_resource type="Resource" id="Resource_x65sb"]
 script = ExtResource("11_gkgex")
-background = Color(0.9607843, 0.9843137, 1, 1)
-foreground = Color(0.99607843, 0.3529412, 0.56078434, 1)
+background = Color(0.960784, 0.984314, 1, 1)
+foreground = Color(0.996078, 0.352941, 0.560784, 1)
 metadata/_custom_type_script = "uid://niithktukvrs"
 
 [sub_resource type="Resource" id="Resource_6dpd2"]
 script = ExtResource("11_gkgex")
-background = Color(0.9607843, 0.9843137, 1, 1)
-foreground = Color(0.54901963, 0, 0.07450981, 1)
+background = Color(0.960784, 0.984314, 1, 1)
+foreground = Color(0.54902, 0, 0.0745098, 1)
 metadata/_custom_type_script = "uid://niithktukvrs"
 
 [sub_resource type="Resource" id="Resource_ion7q"]
@@ -70,6 +57,7 @@ script = ExtResource("13_tcpmg")
 item_name = "key1"
 position = Vector2i(3, 1)
 item_scene = ExtResource("14_fqw1m")
+visible = true
 collectable = true
 metadata/_custom_type_script = "uid://dfp6jjlu7gw51"
 
@@ -78,6 +66,8 @@ script = ExtResource("13_tcpmg")
 item_name = "door1"
 position = Vector2i(5, 2)
 item_scene = ExtResource("15_5vb1j")
+visible = true
+collectable = false
 metadata/_custom_type_script = "uid://dfp6jjlu7gw51"
 
 [sub_resource type="Resource" id="Resource_hwwm8"]
@@ -85,6 +75,7 @@ script = ExtResource("13_tcpmg")
 item_name = "goal"
 position = Vector2i(3, 8)
 item_scene = ExtResource("16_duppl")
+visible = true
 collectable = true
 metadata/_custom_type_script = "uid://dfp6jjlu7gw51"
 
@@ -93,6 +84,7 @@ script = ExtResource("13_tcpmg")
 item_name = "key2"
 position = Vector2i(9, 1)
 item_scene = ExtResource("20_ctwaq")
+visible = true
 collectable = true
 metadata/_custom_type_script = "uid://dfp6jjlu7gw51"
 
@@ -101,22 +93,24 @@ script = ExtResource("13_tcpmg")
 item_name = "door2"
 position = Vector2i(8, 5)
 item_scene = ExtResource("21_x4fcs")
+visible = true
+collectable = false
 metadata/_custom_type_script = "uid://dfp6jjlu7gw51"
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_cr84u"]
 script = ExtResource("2_6hbfs")
-bounce_height = 4.9350000000000005
+bounce_height = 4.935
 horizontal_sway = 1.91
 speed = 1.815
 spacing = 1.72
 metadata/_custom_type_script = "uid://bgs4b1xeg2vmw"
 
-[node name="CombinedPlay" type="Node2D" unique_id=690447010]
+[node name="CombinedPlay" type="Node2D"]
 script = ExtResource("1_vnjsm")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1885081505]
+[node name="Camera2D" type="Camera2D" parent="."]
 
-[node name="Canvas" type="Control" parent="." unique_id=1998664512]
+[node name="Canvas" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -125,24 +119,23 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="UI" type="Control" parent="Canvas" unique_id=1031511394]
+[node name="UI" parent="Canvas" instance=ExtResource("2_fqw1m")]
+z_index = 2
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -576.0
-offset_top = -324.0
-offset_right = 576.0
-offset_bottom = 324.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+offset_right = 1152.0
+offset_bottom = 648.0
 
-[node name="BackgroundController" type="Control" parent="Canvas/UI" unique_id=989724634 node_paths=PackedStringArray("current_background")]
+[node name="BackgroundController" type="Control" parent="Canvas" node_paths=PackedStringArray("current_background")]
+z_index = -1
+z_as_relative = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -879.0
+offset_top = -629.0
+offset_right = 586.0
+offset_bottom = 729.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -151,1536 +144,45 @@ animation_duration = 1.0
 current_background = NodePath("StaticBackground")
 background_circle = ExtResource("3_tcpmg")
 
-[node name="StaticBackground" type="ColorRect" parent="Canvas/UI/BackgroundController" unique_id=2135212804]
+[node name="StaticBackground" type="ColorRect" parent="Canvas/BackgroundController"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -176.0
-offset_bottom = 176.0
+offset_left = -584.0
+offset_top = -329.0
+offset_right = 595.0
+offset_bottom = 340.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.9607843, 0.9843137, 1, 1)
+color = Color(0.960784, 0.984314, 1, 1)
 
-[node name="Panels" type="Control" parent="Canvas/UI" unique_id=2115780488]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="Game" type="Node2D" parent="."]
 
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels" unique_id=921373779]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.66300005
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -66.77606
-offset_top = 16.0
-offset_right = -11.0
-offset_bottom = -10.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-
-[node name="LeftPanel" type="ColorRect" parent="Canvas/UI/Panels/ColorRect" unique_id=2127458468]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 5.9999948
-offset_top = 6.0000286
-offset_right = -77.51184
-offset_bottom = 475.07324
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.513193, 0.559999)
-mouse_filter = 2
-color = Color(0.152941, 0.160784, 0.219608, 1)
-
-[node name="NodeA" type="Control" parent="Canvas/UI/Panels/ColorRect/LeftPanel" unique_id=1450740687]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 46.76602
-offset_top = 171.42882
-offset_right = -159.78397
-offset_bottom = -807.14417
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.7380067, 1.6071581)
-mouse_filter = 2
-
-[node name="Node3Right" type="Control" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA" unique_id=1671639258]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Plug3" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/Node3Right" unique_id=234847703 groups=["Slots"]]
-position = Vector2(118.84303, 34.444176)
-scale = Vector2(1.9485902, 1.78572)
-script = ExtResource("2_7byba")
-isRight = true
-nodeNum = 1
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/Node3Right/Plug3" unique_id=1666489627]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Plug2" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/Node3Right" unique_id=874357689 groups=["Slots"]]
-position = Vector2(118.86365, 60.714394)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-isRight = true
-nodeNum = 1
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/Node3Right/Plug2" unique_id=336080261]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Plug1" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/Node3Right" unique_id=564438159 groups=["Slots"]]
-position = Vector2(118.86365, 85.71443)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-isRight = true
-nodeNum = 1
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/Node3Right/Plug1" unique_id=171332139]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Node3Left" type="Control" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA" unique_id=1148884856]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Plug3" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/Node3Left" unique_id=305784433 groups=["Slots"]]
-position = Vector2(21.434443, 33.928635)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-nodeNum = 1
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/Node3Left/Plug3" unique_id=1204229874]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Plug2" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/Node3Left" unique_id=940303272 groups=["Slots"]]
-position = Vector2(21.434443, 60.714394)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-nodeNum = 1
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/Node3Left/Plug2" unique_id=1346023554]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Plug1" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/Node3Left" unique_id=1314700784 groups=["Slots"]]
-position = Vector2(21.434443, 85.71443)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-nodeNum = 1
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/Node3Left/Plug1" unique_id=212131948]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="NodeLightBG" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA" unique_id=1043240658]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 33.125946
-offset_top = 21.428604
-offset_right = -42.868866
-offset_bottom = -8.928604
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-
-[node name="NodeLight2" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA/NodeLightBG" unique_id=1459043963]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 5.845764
-offset_top = 5.357147
-offset_right = -5.845764
-offset_bottom = -5.357147
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.9607843, 0.9843137, 1, 1)
-script = ExtResource("3_bt401")
-thisNode = 1
-
-[node name="NodeLabel" type="RichTextLabel" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA" unique_id=474638293]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 35.074535
-offset_top = 23.214323
-offset_right = 23.573288
-offset_bottom = 51.020767
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.513193, 0.559999)
-mouse_filter = 2
-theme_override_colors/default_color = Color(0.972549, 0.8980392, 0.84313726, 1)
-theme_override_colors/font_outline_color = Color(0.15294118, 0.16078432, 0.21960784, 1)
-theme_override_constants/outline_size = 26
-theme_override_font_sizes/normal_font_size = 96
-theme_override_font_sizes/italics_font_size = 1
-theme_override_font_sizes/mono_font_size = 1
-text = "A"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Arrow" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA" unique_id=1904926831]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 11.691521
-offset_top = 44.64294
-offset_right = -106.18508
-offset_bottom = -31.578598
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 1.5707964
-mouse_filter = 2
-texture = ExtResource("3_k6j8k")
-expand_mode = 1
-
-[node name="Arrow2" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeA" unique_id=617836159]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 126.658005
-offset_top = 76.78586
-offset_right = 8.781403
-offset_bottom = 0.5643158
-grow_horizontal = 2
-grow_vertical = 2
-rotation = -1.5707964
-mouse_filter = 2
-texture = ExtResource("3_k6j8k")
-expand_mode = 1
-
-[node name="NodeB" type="Control" parent="Canvas/UI/Panels/ColorRect/LeftPanel" unique_id=46800993]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 46.76602
-offset_top = 371.42914
-offset_right = -159.78397
-offset_bottom = -607.1439
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.7380067, 1.6071581)
-mouse_filter = 2
-
-[node name="Node3Right" type="Control" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB" unique_id=327079484]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Plug3" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/Node3Right" unique_id=405159105 groups=["Slots"]]
-position = Vector2(118.86365, 33.928635)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-isRight = true
-nodeNum = 2
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/Node3Right/Plug3" unique_id=1295669208]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Plug2" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/Node3Right" unique_id=465305375 groups=["Slots"]]
-position = Vector2(118.86365, 60.714394)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-isRight = true
-nodeNum = 2
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/Node3Right/Plug2" unique_id=1109644222]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Plug1" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/Node3Right" unique_id=2026129552 groups=["Slots"]]
-position = Vector2(118.86365, 85.71443)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-isRight = true
-nodeNum = 2
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/Node3Right/Plug1" unique_id=598622095]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Node3Left" type="Control" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB" unique_id=1176178912]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Plug3" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/Node3Left" unique_id=568754800 groups=["Slots"]]
-position = Vector2(21.434443, 33.928635)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-nodeNum = 2
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/Node3Left/Plug3" unique_id=686461790]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Plug2" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/Node3Left" unique_id=946403005 groups=["Slots"]]
-position = Vector2(21.434443, 60.714394)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-nodeNum = 2
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/Node3Left/Plug2" unique_id=1808548214]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Plug1" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/Node3Left" unique_id=820659944 groups=["Slots"]]
-position = Vector2(21.434443, 85.71443)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-nodeNum = 2
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/Node3Left/Plug1" unique_id=347854310]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="NodeLightBG" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB" unique_id=349491413]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 33.125946
-offset_top = 21.428604
-offset_right = -42.868866
-offset_bottom = -8.928604
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-
-[node name="NodeLight2" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB/NodeLightBG" unique_id=1063538236]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 5.845764
-offset_top = 5.357147
-offset_right = -5.845764
-offset_bottom = -5.357147
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.9607843, 0.9843137, 1, 1)
-script = ExtResource("3_bt401")
-thisNode = 2
-
-[node name="NodeLabel" type="RichTextLabel" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB" unique_id=669062046]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 35.074535
-offset_top = 23.214323
-offset_right = 23.573288
-offset_bottom = 51.020767
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.513193, 0.559999)
-mouse_filter = 2
-theme_override_colors/default_color = Color(0.972549, 0.8980392, 0.84313726, 1)
-theme_override_colors/font_outline_color = Color(0.15294118, 0.16078432, 0.21960784, 1)
-theme_override_constants/outline_size = 26
-theme_override_font_sizes/normal_font_size = 96
-theme_override_font_sizes/italics_font_size = 1
-theme_override_font_sizes/mono_font_size = 1
-text = "B"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Arrow" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB" unique_id=171596839]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 11.691521
-offset_top = 44.64294
-offset_right = -106.18508
-offset_bottom = -31.578598
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 1.5707964
-mouse_filter = 2
-texture = ExtResource("3_k6j8k")
-expand_mode = 1
-
-[node name="Arrow2" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeB" unique_id=1854418673]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 126.658005
-offset_top = 76.78586
-offset_right = 8.781403
-offset_bottom = 0.5643158
-grow_horizontal = 2
-grow_vertical = 2
-rotation = -1.5707964
-mouse_filter = 2
-texture = ExtResource("3_k6j8k")
-expand_mode = 1
-
-[node name="NodeC" type="Control" parent="Canvas/UI/Panels/ColorRect/LeftPanel" unique_id=125801943]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 46.76602
-offset_top = 573.2152
-offset_right = -159.78397
-offset_bottom = -405.35785
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.7380067, 1.6071581)
-mouse_filter = 2
-
-[node name="Node3Right" type="Control" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC" unique_id=719466527]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Plug3" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/Node3Right" unique_id=1637892143 groups=["Slots"]]
-position = Vector2(118.86365, 33.928635)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-isRight = true
-nodeNum = 3
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/Node3Right/Plug3" unique_id=1558546793]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Plug2" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/Node3Right" unique_id=125116671 groups=["Slots"]]
-position = Vector2(118.86365, 60.714394)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-isRight = true
-nodeNum = 3
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/Node3Right/Plug2" unique_id=130036570]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Plug1" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/Node3Right" unique_id=622634071 groups=["Slots"]]
-position = Vector2(118.86365, 85.71443)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-isRight = true
-nodeNum = 3
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/Node3Right/Plug1" unique_id=117699681]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Node3Left" type="Control" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC" unique_id=268147290]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Plug3" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/Node3Left" unique_id=276403223 groups=["Slots"]]
-position = Vector2(21.434443, 33.928635)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-nodeNum = 3
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/Node3Left/Plug3" unique_id=904091615]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Plug2" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/Node3Left" unique_id=1273521297 groups=["Slots"]]
-position = Vector2(21.434443, 60.714394)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-nodeNum = 3
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/Node3Left/Plug2" unique_id=1830154622]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="Plug1" type="Node2D" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/Node3Left" unique_id=452583571 groups=["Slots"]]
-position = Vector2(21.434443, 85.71443)
-scale = Vector2(1.94859, 1.78572)
-script = ExtResource("2_7byba")
-nodeNum = 3
-
-[node name="ColorRect" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/Node3Left/Plug1" unique_id=1951177520]
-offset_left = -3.0
-offset_top = -3.0
-offset_right = 4.0
-offset_bottom = 4.0
-mouse_filter = 2
-color = Color(0.0392157, 0.0392157, 0.0862745, 1)
-
-[node name="NodeLightBG" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC" unique_id=1216825256]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 33.125946
-offset_top = 21.428604
-offset_right = -42.868866
-offset_bottom = -8.928604
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-
-[node name="NodeLight2" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC/NodeLightBG" unique_id=1530229387]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 5.845764
-offset_top = 5.357147
-offset_right = -5.845764
-offset_bottom = -5.357147
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.9607843, 0.9843137, 1, 1)
-script = ExtResource("3_bt401")
-thisNode = 3
-
-[node name="NodeLabel" type="RichTextLabel" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC" unique_id=267850672]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 35.074535
-offset_top = 23.214323
-offset_right = 23.573288
-offset_bottom = 51.020767
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.513193, 0.559999)
-mouse_filter = 2
-theme_override_colors/default_color = Color(0.972549, 0.8980392, 0.84313726, 1)
-theme_override_colors/font_outline_color = Color(0.15294118, 0.16078432, 0.21960784, 1)
-theme_override_constants/outline_size = 26
-theme_override_font_sizes/normal_font_size = 96
-theme_override_font_sizes/italics_font_size = 1
-theme_override_font_sizes/mono_font_size = 1
-text = "C"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Arrow" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC" unique_id=474838003]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 11.691521
-offset_top = 44.64294
-offset_right = -106.18508
-offset_bottom = -31.578598
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 1.5707964
-mouse_filter = 2
-texture = ExtResource("3_k6j8k")
-expand_mode = 1
-
-[node name="Arrow2" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/LeftPanel/NodeC" unique_id=2105754889]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 126.658005
-offset_top = 76.78586
-offset_right = 8.781403
-offset_bottom = 0.5643158
-grow_horizontal = 2
-grow_vertical = 2
-rotation = -1.5707964
-mouse_filter = 2
-texture = ExtResource("3_k6j8k")
-expand_mode = 1
-
-[node name="RightPanel" type="ColorRect" parent="Canvas/UI/Panels/ColorRect" unique_id=95864234]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 196.0
-offset_top = 6.0000286
-offset_right = 225.50598
-offset_bottom = 473.2876
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.513193, 0.559999)
-mouse_filter = 2
-color = Color(0.152941, 0.160784, 0.219608, 1)
-
-[node name="NodeA" type="Control" parent="Canvas/UI/Panels/ColorRect/RightPanel" unique_id=843741765]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="SectorBg" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA" unique_id=1330949626]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 11.691498
-offset_top = 189.28598
-offset_right = -5.8456726
-offset_bottom = -750.00146
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-
-[node name="Sector" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg" unique_id=1499236421]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 7.7943726
-offset_top = 7.1428375
-offset_right = -7.7943726
-offset_bottom = -7.1428375
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.15294118, 0.16078432, 0.21960784, 1)
-
-[node name="NodeLabel" type="RichTextLabel" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg" unique_id=1133788673]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 265.0075
-offset_top = -5.357147
-offset_right = 125.635925
-offset_bottom = 138.01108
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.513193, 0.559999)
-mouse_filter = 2
-theme_override_colors/default_color = Color(0.972549, 0.8980392, 0.84313726, 1)
-theme_override_colors/font_outline_color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-theme_override_constants/outline_size = 33
-theme_override_font_sizes/normal_font_size = 176
-theme_override_font_sizes/italics_font_size = 1
-theme_override_font_sizes/mono_font_size = 1
-text = "A"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Plugs" type="Control" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg" unique_id=63893749]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 17.537292
-offset_top = 8.928589
-offset_right = -150.04102
-offset_bottom = -8.928528
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Knob" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs" unique_id=61828161]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 210.44708
-offset_top = 8.9285965
-offset_right = -47.94342
-offset_bottom = -93.21447
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("5_lkrxk")
-expand_mode = 1
-
-[node name="LineWhite" type="Node2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob" unique_id=1855656605 node_paths=PackedStringArray("dragPlug", "collisionShape", "line") groups=["Plug"]]
-position = Vector2(15.588681, 16.071457)
-scale = Vector2(0.99999994, 0.99999994)
-script = ExtResource("6_mxb8y")
-color = Color(0.972549, 0.898039, 0.843137, 1)
-linkNode = 1
-dragPlug = NodePath("DragPlug")
-collisionShape = NodePath("DragPlug/CollisionShape2D")
-line = NodePath("LineMain")
-
-[node name="DragPlug" type="Area2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob/LineWhite" unique_id=508154419]
-position = Vector2(0, 7.6293945e-06)
-script = ExtResource("7_0ima3")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob/LineWhite/DragPlug" unique_id=2074899301]
-z_index = 2
-position = Vector2(-0.9743042, -0.8928833)
-scale = Vector2(1.67, 1.67)
-shape = SubResource("CircleShape2D_vnjsm")
-debug_color = Color(1, 1, 1, 0.42)
-
-[node name="LineMain" type="Line2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob/LineWhite" unique_id=260497965]
-z_index = 2
-position = Vector2(1.7881393e-06, 0)
-width = 1.0
-default_color = Color(0.972549, 0.8980392, 0.84313726, 1)
-
-[node name="Knob2" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs" unique_id=69901483]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 210.44708
-offset_top = 55.357254
-offset_right = -47.94342
-offset_bottom = -46.785812
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("8_ldq6e")
-expand_mode = 1
-
-[node name="LinePink" type="Node2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob2" unique_id=975343089 node_paths=PackedStringArray("dragPlug", "collisionShape", "line") groups=["Plug"]]
-position = Vector2(15.588681, 16.071457)
-scale = Vector2(0.99999994, 0.99999994)
-script = ExtResource("6_mxb8y")
-color = Color(0.99607843, 0.3529412, 0.56078434, 1)
-state = 1
-linkNode = 1
-dragPlug = NodePath("DragPlug")
-collisionShape = NodePath("DragPlug/CollisionShape2D")
-line = NodePath("LineMain")
-
-[node name="DragPlug" type="Area2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob2/LinePink" unique_id=367323328]
-position = Vector2(0, 7.6293945e-06)
-script = ExtResource("7_0ima3")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob2/LinePink/DragPlug" unique_id=2106902267]
-z_index = 2
-position = Vector2(-0.9743042, -0.8928833)
-scale = Vector2(1.67, 1.67)
-shape = SubResource("CircleShape2D_vnjsm")
-debug_color = Color(1, 1, 1, 0.42)
-
-[node name="LineMain" type="Line2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob2/LinePink" unique_id=797402465]
-z_index = 2
-position = Vector2(1.7881393e-06, 0)
-width = 1.0
-default_color = Color(0.99607843, 0.3529412, 0.56078434, 1)
-
-[node name="Knob3" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs" unique_id=1186318270]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 210.44708
-offset_top = 98.21445
-offset_right = -47.94342
-offset_bottom = -3.9286194
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("9_5626q")
-expand_mode = 1
-
-[node name="LineRed" type="Node2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob3" unique_id=1689472368 node_paths=PackedStringArray("dragPlug", "collisionShape", "line") groups=["Plug"]]
-position = Vector2(15.588681, 16.071457)
-scale = Vector2(0.99999994, 0.99999994)
-script = ExtResource("6_mxb8y")
-color = Color(0.54901963, 0, 0.07450981, 1)
-state = 2
-linkNode = 1
-dragPlug = NodePath("DragPlug")
-collisionShape = NodePath("DragPlug/CollisionShape2D")
-line = NodePath("LineMain")
-
-[node name="DragPlug" type="Area2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob3/LineRed" unique_id=20393910]
-position = Vector2(0, 7.6293945e-06)
-script = ExtResource("7_0ima3")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob3/LineRed/DragPlug" unique_id=2140754441]
-z_index = 2
-position = Vector2(-0.9743042, -0.8928833)
-scale = Vector2(1.67, 1.67)
-shape = SubResource("CircleShape2D_vnjsm")
-debug_color = Color(1, 1, 1, 0.42)
-
-[node name="LineMain" type="Line2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob3/LineRed" unique_id=617112895]
-z_index = 2
-position = Vector2(1.7881393e-06, 0)
-width = 1.0
-default_color = Color(0.54901963, 0, 0.07450981, 1)
-
-[node name="NodeB" type="Control" parent="Canvas/UI/Panels/ColorRect/RightPanel" unique_id=720434850]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="SectorBg" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB" unique_id=1662518730]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 11.691498
-offset_top = 385.71494
-offset_right = -5.8456726
-offset_bottom = -553.5724
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-
-[node name="Sector" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg" unique_id=713483711]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 7.7943726
-offset_top = 7.1428375
-offset_right = -7.7943726
-offset_bottom = -7.1428375
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.15294118, 0.16078432, 0.21960784, 1)
-
-[node name="NodeLabel" type="RichTextLabel" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg" unique_id=1600424855]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 265.0075
-offset_top = -5.357147
-offset_right = 125.635925
-offset_bottom = 138.01108
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.513193, 0.559999)
-mouse_filter = 2
-theme_override_colors/default_color = Color(0.972549, 0.8980392, 0.84313726, 1)
-theme_override_colors/font_outline_color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-theme_override_constants/outline_size = 33
-theme_override_font_sizes/normal_font_size = 176
-theme_override_font_sizes/italics_font_size = 1
-theme_override_font_sizes/mono_font_size = 1
-text = "B
-"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Plugs" type="Control" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg" unique_id=735998324]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 17.537292
-offset_top = 8.928589
-offset_right = -150.04102
-offset_bottom = -8.928528
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Knob" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs" unique_id=1224405796]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 210.44708
-offset_top = 8.9285965
-offset_right = -47.94342
-offset_bottom = -93.21447
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("5_lkrxk")
-expand_mode = 1
-
-[node name="LineWhite" type="Node2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob" unique_id=1655155821 node_paths=PackedStringArray("dragPlug", "collisionShape", "line") groups=["Plug"]]
-position = Vector2(15.588681, 16.071457)
-scale = Vector2(0.99999994, 0.99999994)
-script = ExtResource("6_mxb8y")
-color = Color(0.972549, 0.898039, 0.843137, 1)
-linkNode = 2
-dragPlug = NodePath("DragPlug")
-collisionShape = NodePath("DragPlug/CollisionShape2D")
-line = NodePath("LineMain")
-
-[node name="DragPlug" type="Area2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob/LineWhite" unique_id=190198086]
-position = Vector2(0, 7.6293945e-06)
-script = ExtResource("7_0ima3")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob/LineWhite/DragPlug" unique_id=1758565892]
-z_index = 2
-position = Vector2(-0.9743042, -0.8928833)
-scale = Vector2(1.67, 1.67)
-shape = SubResource("CircleShape2D_vnjsm")
-debug_color = Color(1, 1, 1, 0.42)
-
-[node name="LineMain" type="Line2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob/LineWhite" unique_id=2061027786]
-z_index = 2
-position = Vector2(1.7881393e-06, 0)
-width = 1.0
-default_color = Color(0.972549, 0.8980392, 0.84313726, 1)
-
-[node name="Knob2" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs" unique_id=491469160]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 210.44708
-offset_top = 55.357254
-offset_right = -47.94342
-offset_bottom = -46.785812
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("8_ldq6e")
-expand_mode = 1
-
-[node name="LinePink" type="Node2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob2" unique_id=201637566 node_paths=PackedStringArray("dragPlug", "collisionShape", "line") groups=["Plug"]]
-position = Vector2(15.588681, 16.071457)
-scale = Vector2(0.99999994, 0.99999994)
-script = ExtResource("6_mxb8y")
-color = Color(0.99607843, 0.3529412, 0.56078434, 1)
-state = 1
-linkNode = 2
-dragPlug = NodePath("DragPlug")
-collisionShape = NodePath("DragPlug/CollisionShape2D")
-line = NodePath("LineMain")
-
-[node name="DragPlug" type="Area2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob2/LinePink" unique_id=141169125]
-position = Vector2(0, 7.6293945e-06)
-script = ExtResource("7_0ima3")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob2/LinePink/DragPlug" unique_id=82628944]
-z_index = 2
-position = Vector2(-0.9743042, -0.8928833)
-scale = Vector2(1.67, 1.67)
-shape = SubResource("CircleShape2D_vnjsm")
-debug_color = Color(1, 1, 1, 0.42)
-
-[node name="LineMain" type="Line2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob2/LinePink" unique_id=123202936]
-z_index = 2
-position = Vector2(1.7881393e-06, 0)
-width = 1.0
-default_color = Color(0.99607843, 0.3529412, 0.56078434, 1)
-
-[node name="Knob3" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs" unique_id=1417441769]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 210.44708
-offset_top = 98.21445
-offset_right = -47.94342
-offset_bottom = -3.9286194
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("9_5626q")
-expand_mode = 1
-
-[node name="LineRed" type="Node2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob3" unique_id=1973372342 node_paths=PackedStringArray("dragPlug", "collisionShape", "line") groups=["Plug"]]
-position = Vector2(15.588681, 16.071457)
-scale = Vector2(0.99999994, 0.99999994)
-script = ExtResource("6_mxb8y")
-color = Color(0.54901963, 0, 0.07450981, 1)
-state = 2
-linkNode = 2
-dragPlug = NodePath("DragPlug")
-collisionShape = NodePath("DragPlug/CollisionShape2D")
-line = NodePath("LineMain")
-
-[node name="DragPlug" type="Area2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob3/LineRed" unique_id=1711901417]
-position = Vector2(0, 7.6293945e-06)
-script = ExtResource("7_0ima3")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob3/LineRed/DragPlug" unique_id=320018580]
-z_index = 2
-position = Vector2(-0.9743042, -0.8928833)
-scale = Vector2(1.67, 1.67)
-shape = SubResource("CircleShape2D_vnjsm")
-debug_color = Color(1, 1, 1, 0.42)
-
-[node name="LineMain" type="Line2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob3/LineRed" unique_id=171757394]
-z_index = 2
-position = Vector2(1.7881393e-06, 0)
-width = 1.0
-default_color = Color(0.54901963, 0, 0.07450981, 1)
-
-[node name="NodeC" type="Control" parent="Canvas/UI/Panels/ColorRect/RightPanel" unique_id=770195053]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="SectorBg" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC" unique_id=91380556]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 11.691498
-offset_top = 583.92957
-offset_right = -5.8456726
-offset_bottom = -355.3578
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-
-[node name="Sector" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg" unique_id=1019005545]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 7.7943726
-offset_top = 7.1428375
-offset_right = -7.7943726
-offset_bottom = -7.1428375
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.15294118, 0.16078432, 0.21960784, 1)
-
-[node name="NodeLabel" type="RichTextLabel" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg" unique_id=2065527669]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 265.0075
-offset_top = -5.357147
-offset_right = 125.635925
-offset_bottom = 138.01108
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.513193, 0.559999)
-mouse_filter = 2
-theme_override_colors/default_color = Color(0.972549, 0.8980392, 0.84313726, 1)
-theme_override_colors/font_outline_color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-theme_override_constants/outline_size = 33
-theme_override_font_sizes/normal_font_size = 176
-theme_override_font_sizes/italics_font_size = 1
-theme_override_font_sizes/mono_font_size = 1
-text = "C"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Plugs" type="Control" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg" unique_id=598946789]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 17.537292
-offset_top = 8.928589
-offset_right = -150.04102
-offset_bottom = -8.928528
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Knob" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs" unique_id=1382098611]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 210.44708
-offset_top = 8.9285965
-offset_right = -47.94342
-offset_bottom = -93.21447
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("5_lkrxk")
-expand_mode = 1
-
-[node name="LineWhite" type="Node2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob" unique_id=1326852058 node_paths=PackedStringArray("dragPlug", "collisionShape", "line") groups=["Plug"]]
-position = Vector2(15.588681, 16.071457)
-scale = Vector2(0.99999994, 0.99999994)
-script = ExtResource("6_mxb8y")
-color = Color(0.972549, 0.898039, 0.843137, 1)
-linkNode = 3
-dragPlug = NodePath("DragPlug")
-collisionShape = NodePath("DragPlug/CollisionShape2D")
-line = NodePath("LineMain")
-
-[node name="DragPlug" type="Area2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob/LineWhite" unique_id=1979858000]
-position = Vector2(0, 7.6293945e-06)
-script = ExtResource("7_0ima3")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob/LineWhite/DragPlug" unique_id=1710015767]
-z_index = 2
-position = Vector2(-0.9743042, -0.8928833)
-scale = Vector2(1.67, 1.67)
-shape = SubResource("CircleShape2D_vnjsm")
-debug_color = Color(1, 1, 1, 0.42)
-
-[node name="LineMain" type="Line2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob/LineWhite" unique_id=749908461]
-z_index = 2
-position = Vector2(1.7881393e-06, 0)
-width = 1.0
-default_color = Color(0.972549, 0.8980392, 0.84313726, 1)
-
-[node name="Knob2" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs" unique_id=1938468316]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 210.44708
-offset_top = 55.357254
-offset_right = -47.94342
-offset_bottom = -46.785812
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("8_ldq6e")
-expand_mode = 1
-
-[node name="LinePink" type="Node2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob2" unique_id=1219694528 node_paths=PackedStringArray("dragPlug", "collisionShape", "line") groups=["Plug"]]
-position = Vector2(15.588681, 16.071457)
-scale = Vector2(0.99999994, 0.99999994)
-script = ExtResource("6_mxb8y")
-color = Color(0.99607843, 0.3529412, 0.56078434, 1)
-state = 1
-linkNode = 3
-dragPlug = NodePath("DragPlug")
-collisionShape = NodePath("DragPlug/CollisionShape2D")
-line = NodePath("LineMain")
-
-[node name="DragPlug" type="Area2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob2/LinePink" unique_id=380482537]
-position = Vector2(0, 7.6293945e-06)
-script = ExtResource("7_0ima3")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob2/LinePink/DragPlug" unique_id=1438996996]
-z_index = 2
-position = Vector2(-0.9743042, -0.8928833)
-scale = Vector2(1.67, 1.67)
-shape = SubResource("CircleShape2D_vnjsm")
-debug_color = Color(1, 1, 1, 0.42)
-
-[node name="LineMain" type="Line2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob2/LinePink" unique_id=1757035360]
-z_index = 2
-position = Vector2(1.7881393e-06, 0)
-width = 1.0
-default_color = Color(0.99607843, 0.3529412, 0.56078434, 1)
-
-[node name="Knob3" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs" unique_id=2113999161]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 210.44708
-offset_top = 98.21445
-offset_right = -47.94342
-offset_bottom = -3.9286194
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("9_5626q")
-expand_mode = 1
-
-[node name="LineRed" type="Node2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob3" unique_id=1958858555 node_paths=PackedStringArray("dragPlug", "collisionShape", "line") groups=["Plug"]]
-position = Vector2(15.588681, 16.071457)
-scale = Vector2(0.99999994, 0.99999994)
-script = ExtResource("6_mxb8y")
-color = Color(0.54901963, 0, 0.07450981, 1)
-state = 2
-linkNode = 3
-dragPlug = NodePath("DragPlug")
-collisionShape = NodePath("DragPlug/CollisionShape2D")
-line = NodePath("LineMain")
-
-[node name="DragPlug" type="Area2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob3/LineRed" unique_id=1902443041]
-position = Vector2(0, 7.6293945e-06)
-script = ExtResource("7_0ima3")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob3/LineRed/DragPlug" unique_id=788286452]
-z_index = 2
-position = Vector2(-0.9743042, -0.8928833)
-scale = Vector2(1.67, 1.67)
-shape = SubResource("CircleShape2D_vnjsm")
-debug_color = Color(1, 1, 1, 0.42)
-
-[node name="LineMain" type="Line2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob3/LineRed" unique_id=1254041148]
-z_index = 2
-position = Vector2(1.7881393e-06, 0)
-width = 1.0
-default_color = Color(0.54901963, 0, 0.07450981, 1)
-
-[node name="Init" type="Control" parent="Canvas/UI/Panels/ColorRect/RightPanel" unique_id=1777117025]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 16.071411
-offset_bottom = -928.57306
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="NodeLabel" type="RichTextLabel" parent="Canvas/UI/Panels/ColorRect/RightPanel/Init" unique_id=282071005]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 105.22355
-offset_top = 7.142868
-offset_right = 315.17438
-offset_bottom = 88.90361
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.513193, 0.559999)
-mouse_filter = 2
-theme_override_colors/default_color = Color(0.972549, 0.8980392, 0.84313726, 1)
-theme_override_colors/font_outline_color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-theme_override_constants/outline_size = 13
-theme_override_font_sizes/normal_font_size = 84
-theme_override_font_sizes/italics_font_size = 1
-theme_override_font_sizes/mono_font_size = 1
-text = "Entry Point"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Plugs" type="Control" parent="Canvas/UI/Panels/ColorRect/RightPanel/Init" unique_id=394675537]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 62.354717
-offset_top = 32.142887
-offset_right = -312.14276
-offset_bottom = -30.357239
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Knob" type="TextureRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/Init/Plugs" unique_id=1095090820]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 13.640095
-offset_top = 17.857233
-offset_right = -42.868847
-offset_bottom = -21.428549
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("5_lkrxk")
-expand_mode = 1
-
-[node name="LineWhite" type="Node2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/Init/Plugs/Knob" unique_id=700637377 node_paths=PackedStringArray("dragPlug", "collisionShape", "line", "initialPlug") groups=["Plug"]]
-position = Vector2(21.434437, 19.642838)
-scale = Vector2(0.99999994, 0.99999994)
-script = ExtResource("6_mxb8y")
-color = Color(0.972549, 0.898039, 0.843137, 1)
-linkNode = 1
-dragPlug = NodePath("DragPlug")
-collisionShape = NodePath("DragPlug/CollisionShape2D")
-line = NodePath("LineMain")
-initialPlug = NodePath("../../../../../LeftPanel/NodeA/Node3Right/Plug3")
-
-[node name="DragPlug" type="Area2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/Init/Plugs/Knob/LineWhite" unique_id=977907431]
-position = Vector2(0, 7.6293945e-06)
-script = ExtResource("7_0ima3")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/Init/Plugs/Knob/LineWhite/DragPlug" unique_id=461887877]
-z_index = 2
-scale = Vector2(0.99999994, 0.99999994)
-shape = SubResource("CircleShape2D_tx082")
-debug_color = Color(1, 1, 1, 0.42)
-
-[node name="LineMain" type="Line2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/Init/Plugs/Knob/LineWhite" unique_id=1605507822]
-z_index = 2
-position = Vector2(1.7881393e-06, 0)
-width = 1.0
-default_color = Color(0.972549, 0.8980392, 0.84313726, 1)
-
-[node name="DisplayPanel" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/RightPanel" unique_id=2056220956]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -321.5163
-offset_top = 805.3586
-offset_right = -38.971497
-offset_bottom = -21.428467
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-
-[node name="Sector" type="ColorRect" parent="Canvas/UI/Panels/ColorRect/RightPanel/DisplayPanel" unique_id=1722387067]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 7.7943726
-offset_top = 7.1428375
-offset_right = -7.7943726
-offset_bottom = -7.1428375
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.15294118, 0.16078432, 0.21960784, 1)
-
-[node name="ActionTutorial" type="RichTextLabel" parent="Canvas/UI/Panels/ColorRect/RightPanel/DisplayPanel/Sector" unique_id=58895149]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 142.85736
-offset_right = -5.8459473
-offset_bottom = -7.143036
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/default_color = Color(0.99215686, 0.05490196, 0.27058825, 1)
-theme_override_colors/font_outline_color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-theme_override_constants/outline_size = 36
-theme_override_font_sizes/normal_font_size = 42
-text = "X to Advance"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="DragTutorial" type="RichTextLabel" parent="Canvas/UI/Panels/ColorRect/RightPanel/DisplayPanel/Sector" unique_id=757995190]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.075
-anchor_top = -3.2630002
-anchor_right = 1.0710001
-anchor_bottom = -1.766
-offset_left = 8.768436
-offset_top = 8.137939
-offset_right = -508.5418
-offset_bottom = -243.79669
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/default_color = Color(0.99215686, 0.05490196, 0.27058825, 1)
-theme_override_colors/font_outline_color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-theme_override_constants/outline_size = 36
-theme_override_font_sizes/normal_font_size = 42
-text = "Drag Wires"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="MoveTutorial" type="RichTextLabel" parent="Canvas/UI/Panels/ColorRect/RightPanel/DisplayPanel/Sector" unique_id=2051910571]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.075
-anchor_top = -3.2630002
-anchor_right = 1.0710001
-anchor_bottom = -1.766
-offset_left = -1468.259
-offset_top = 9.923584
-offset_right = -1985.5693
-offset_bottom = -242.01111
-grow_horizontal = 2
-grow_vertical = 2
-rotation = -0.20745268
-theme_override_colors/default_color = Color(0.15294118, 0.16078432, 0.21960784, 1)
-theme_override_colors/font_outline_color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-theme_override_constants/line_separation = -16
-theme_override_constants/outline_size = 13
-theme_override_font_sizes/normal_font_size = 42
-text = "W
-ASD"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Controls" type="RichTextLabel" parent="Canvas/UI/Panels/ColorRect/RightPanel/DisplayPanel/Sector" unique_id=241483039]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.075
-anchor_top = -3.2630002
-anchor_right = 1.0710001
-anchor_bottom = -1.766
-offset_left = -359.51404
-offset_top = -20.433533
-offset_right = -876.82434
-offset_bottom = -272.36823
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/default_color = Color(0.15294118, 0.16078432, 0.21960784, 1)
-theme_override_colors/font_outline_color = Color(0.039215688, 0.039215688, 0.08627451, 1)
-theme_override_constants/line_separation = -16
-theme_override_constants/outline_size = 13
-theme_override_font_sizes/normal_font_size = 42
-text = "Z -     undo
-R -  restart"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="Display" type="Control" parent="Canvas/UI/Panels/ColorRect/RightPanel/DisplayPanel" unique_id=451623390]
-layout_mode = 1
-anchor_right = 0.98300004
-anchor_bottom = 0.96400005
-offset_left = 13.639923
-offset_top = 21.42868
-offset_right = -3.9398804
-offset_bottom = -103.050354
-script = ExtResource("11_vnjsm")
-
-[node name="tapeTex" type="Sprite2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/DisplayPanel/Display" unique_id=1068846286]
-position = Vector2(25, -10)
-
-[node name="Arrow" type="Sprite2D" parent="Canvas/UI/Panels/ColorRect/RightPanel/DisplayPanel/Display" unique_id=1536807372]
-position = Vector2(-20, -15)
-
-[node name="Game" type="Node2D" parent="." unique_id=1825903677]
-
-[node name="BoardController" type="Node2D" parent="Game" unique_id=550859322 node_paths=PackedStringArray("background_controller")]
+[node name="BoardController" type="Node2D" parent="Game" node_paths=PackedStringArray("background_controller")]
 script = ExtResource("10_n17h6")
-background_controller = NodePath("../../Canvas/UI/BackgroundController")
+background_controller = NodePath("../../Canvas/BackgroundController")
 tile_colors = Array[ExtResource("11_gkgex")]([SubResource("Resource_2pjv3"), SubResource("Resource_ls3q4"), SubResource("Resource_x65sb"), SubResource("Resource_6dpd2")])
 tile_scene = ExtResource("12_vnjsm")
-tile_size = 48.0
+tile_size = 16.0
 preset_items = Array[ExtResource("13_tcpmg")]([SubResource("Resource_ion7q"), SubResource("Resource_kkeeh"), SubResource("Resource_hwwm8"), SubResource("Resource_ctwaq"), SubResource("Resource_onalg")])
-grid_origin = Vector2(-250, 40)
+grid_origin = Vector2(120, 0)
 
-[node name="Player" parent="Game" unique_id=791023873 node_paths=PackedStringArray("board_controller", "win_text") instance=ExtResource("17_8b6k5")]
+[node name="Player" parent="Game" node_paths=PackedStringArray("board_controller", "win_text") instance=ExtResource("17_8b6k5")]
 visibility_layer = 17
-scale = Vector2(0.7199985, 0.7199985)
 board_controller = NodePath("../BoardController")
 win_text = NodePath("../../Canvas2/UI/ForegroundController/RichTextLabel")
 
-[node name="InputController" type="Node2D" parent="Game" unique_id=1886263416 node_paths=PackedStringArray("undo_controller", "taper")]
+[node name="InputController" type="Node2D" parent="Game"]
 script = ExtResource("18_dkwgj")
-undo_controller = NodePath("../UndoController")
-taper = NodePath("../../Canvas/UI/Panels/ColorRect/RightPanel/DisplayPanel/Display")
 
-[node name="UndoController" type="Node2D" parent="Game" unique_id=2034786822 node_paths=PackedStringArray("board_controller", "player", "tape")]
+[node name="UndoController" type="Node2D" parent="Game" node_paths=PackedStringArray("board_controller", "player") groups=["Undo"]]
 script = ExtResource("19_vkosf")
 board_controller = NodePath("../BoardController")
 player = NodePath("../Player")
-tape = NodePath("../../Canvas/UI/Panels/ColorRect/RightPanel/DisplayPanel/Display")
 
-[node name="Audio" type="Node2D" parent="Game" unique_id=348942591 node_paths=PackedStringArray("plug_wire", "machine_activate", "wire_missing", "state_change", "key_pickup", "move", "lose", "win")]
+[node name="Audio" type="Node2D" parent="Game" node_paths=PackedStringArray("plug_wire", "machine_activate", "wire_missing", "state_change", "key_pickup", "move", "lose", "win")]
 script = ExtResource("23_fqw1m")
 plug_wire = NodePath("plug_wire")
 machine_activate = NodePath("machine")
@@ -1691,33 +193,33 @@ move = NodePath("move")
 lose = NodePath("lose")
 win = NodePath("win")
 
-[node name="plug_wire" type="AudioStreamPlayer2D" parent="Game/Audio" unique_id=828958132]
+[node name="plug_wire" type="AudioStreamPlayer2D" parent="Game/Audio"]
 stream = ExtResource("24_gjfml")
 
-[node name="machine" type="AudioStreamPlayer2D" parent="Game/Audio" unique_id=1813659064]
+[node name="machine" type="AudioStreamPlayer2D" parent="Game/Audio"]
 stream = ExtResource("25_4g00q")
 volume_db = -16.701
 pitch_scale = 1.17
 
-[node name="missing" type="AudioStreamPlayer2D" parent="Game/Audio" unique_id=1878146536]
+[node name="missing" type="AudioStreamPlayer2D" parent="Game/Audio"]
 stream = ExtResource("26_ctwaq")
 
-[node name="state_change" type="AudioStreamPlayer2D" parent="Game/Audio" unique_id=683466611]
+[node name="state_change" type="AudioStreamPlayer2D" parent="Game/Audio"]
 stream = ExtResource("27_x4fcs")
 
-[node name="key_pickup" type="AudioStreamPlayer2D" parent="Game/Audio" unique_id=1453930166]
+[node name="key_pickup" type="AudioStreamPlayer2D" parent="Game/Audio"]
 stream = ExtResource("28_kcxif")
 
-[node name="move" type="AudioStreamPlayer2D" parent="Game/Audio" unique_id=1984069189]
+[node name="move" type="AudioStreamPlayer2D" parent="Game/Audio"]
 stream = ExtResource("29_7543b")
 
-[node name="lose" type="AudioStreamPlayer2D" parent="Game/Audio" unique_id=20530691]
+[node name="lose" type="AudioStreamPlayer2D" parent="Game/Audio"]
 stream = ExtResource("30_felxp")
 
-[node name="win" type="AudioStreamPlayer2D" parent="Game/Audio" unique_id=116267337]
+[node name="win" type="AudioStreamPlayer2D" parent="Game/Audio"]
 stream = ExtResource("31_u2s42")
 
-[node name="Canvas2" type="Control" parent="." unique_id=1477921432]
+[node name="Canvas2" type="Control" parent="."]
 z_index = 8
 layout_mode = 3
 anchors_preset = 15
@@ -1727,7 +229,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="UI" type="Control" parent="Canvas2" unique_id=1012556221]
+[node name="UI" type="Control" parent="Canvas2"]
 anchors_preset = 0
 offset_left = -578.0
 offset_top = -325.0
@@ -1735,20 +237,21 @@ offset_right = 578.0
 offset_bottom = 326.0
 mouse_filter = 2
 
-[node name="ForegroundController" type="Control" parent="Canvas2/UI" unique_id=997372507]
+[node name="ForegroundController" type="Control" parent="Canvas2/UI"]
+z_index = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 15.0
-offset_top = 3.0
-offset_right = 15.0
-offset_bottom = 3.0
+offset_left = -4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Canvas2/UI/ForegroundController" unique_id=1505723884]
+[node name="RichTextLabel" type="RichTextLabel" parent="Canvas2/UI/ForegroundController"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1761,8 +264,8 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(538.015, 0)
 mouse_filter = 2
-theme_override_colors/default_color = Color(0.99215686, 0.05490196, 0.27058825, 1)
-theme_override_colors/font_outline_color = Color(0.039215688, 0.039215688, 0.08627451, 1)
+theme_override_colors/default_color = Color(0.992157, 0.054902, 0.270588, 1)
+theme_override_colors/font_outline_color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 theme_override_constants/outline_size = 59
 theme_override_font_sizes/normal_font_size = 228
 bbcode_enabled = true
@@ -1773,24 +276,3 @@ horizontal_alignment = 1
 vertical_alignment = 1
 custom_effects = [SubResource("RichTextEffect_cr84u")]
 script = ExtResource("3_7byba")
-
-[connection signal="mouse_entered" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob/LineWhite/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob/LineWhite/DragPlug" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob/LineWhite/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob/LineWhite/DragPlug" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob2/LinePink/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob2/LinePink/DragPlug" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob2/LinePink/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob2/LinePink/DragPlug" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob3/LineRed/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob3/LineRed/DragPlug" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob3/LineRed/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeA/SectorBg/Plugs/Knob3/LineRed/DragPlug" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob/LineWhite/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob/LineWhite/DragPlug" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob/LineWhite/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob/LineWhite/DragPlug" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob2/LinePink/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob2/LinePink/DragPlug" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob2/LinePink/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob2/LinePink/DragPlug" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob3/LineRed/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob3/LineRed/DragPlug" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob3/LineRed/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeB/SectorBg/Plugs/Knob3/LineRed/DragPlug" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob/LineWhite/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob/LineWhite/DragPlug" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob/LineWhite/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob/LineWhite/DragPlug" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob2/LinePink/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob2/LinePink/DragPlug" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob2/LinePink/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob2/LinePink/DragPlug" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob3/LineRed/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob3/LineRed/DragPlug" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob3/LineRed/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/NodeC/SectorBg/Plugs/Knob3/LineRed/DragPlug" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="Canvas/UI/Panels/ColorRect/RightPanel/Init/Plugs/Knob/LineWhite/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/Init/Plugs/Knob/LineWhite/DragPlug" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Canvas/UI/Panels/ColorRect/RightPanel/Init/Plugs/Knob/LineWhite/DragPlug" to="Canvas/UI/Panels/ColorRect/RightPanel/Init/Plugs/Knob/LineWhite/DragPlug" method="_on_mouse_exited"]
