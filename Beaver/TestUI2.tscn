@@ -1,11 +1,11 @@
-[gd_scene format=3 uid="uid://dah5sfh8f6nhx"]
+[gd_scene load_steps=2 format=3 uid="uid://dah5sfh8f6nhx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af6lf"]
 size = Vector2(15.8125, 4.5)
 
-[node name="Node2D" type="Node2D" unique_id=292589642]
+[node name="Node2D" type="Node2D"]
 
-[node name="BG" type="ColorRect" parent="." unique_id=1667164325]
+[node name="BG" type="ColorRect" parent="."]
 offset_left = -36.0
 offset_top = -21.0
 offset_right = 551.0
@@ -14,7 +14,7 @@ scale = Vector2(0.513193, 0.559999)
 mouse_filter = 2
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="LeftPanel" type="ColorRect" parent="." unique_id=1717415192]
+[node name="LeftPanel" type="ColorRect" parent="."]
 offset_left = 12.0
 offset_top = 14.0
 offset_right = 229.0
@@ -23,247 +23,247 @@ scale = Vector2(0.513193, 0.559999)
 mouse_filter = 2
 color = Color(0.152941, 0.160784, 0.219608, 1)
 
-[node name="Node3Right" type="Control" parent="LeftPanel" unique_id=2018395535]
+[node name="Node3Right" type="Control" parent="LeftPanel"]
 anchors_preset = 0
 offset_left = -29.2288
 offset_top = -25.0001
 offset_right = 10.7712
 offset_bottom = 14.9999
 
-[node name="Plug3" type="Node2D" parent="LeftPanel/Node3Right" unique_id=17173614 groups=["Slots"]]
+[node name="Plug3" type="Node2D" parent="LeftPanel/Node3Right" groups=["Slots"]]
 position = Vector2(179.27, 139.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node3Right/Plug3" unique_id=415569177]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node3Right/Plug3"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Plug2" type="Node2D" parent="LeftPanel/Node3Right" unique_id=281333287 groups=["Slots"]]
+[node name="Plug2" type="Node2D" parent="LeftPanel/Node3Right" groups=["Slots"]]
 position = Vector2(179.27, 164.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node3Right/Plug2" unique_id=659016959]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node3Right/Plug2"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Plug1" type="Node2D" parent="LeftPanel/Node3Right" unique_id=670224613 groups=["Slots"]]
+[node name="Plug1" type="Node2D" parent="LeftPanel/Node3Right" groups=["Slots"]]
 position = Vector2(179.27, 189.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node3Right/Plug1" unique_id=360809257]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node3Right/Plug1"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Node3Left" type="Control" parent="LeftPanel" unique_id=904932811]
+[node name="Node3Left" type="Control" parent="LeftPanel"]
 anchors_preset = 0
 offset_left = -122.761
 offset_top = -25.0001
 offset_right = -82.7609
 offset_bottom = 14.9999
 
-[node name="Plug3" type="Node2D" parent="LeftPanel/Node3Left" unique_id=185381809 groups=["Slots"]]
+[node name="Plug3" type="Node2D" parent="LeftPanel/Node3Left" groups=["Slots"]]
 position = Vector2(179.27, 139.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node3Left/Plug3" unique_id=382964169]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node3Left/Plug3"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Plug2" type="Node2D" parent="LeftPanel/Node3Left" unique_id=1783710103 groups=["Slots"]]
+[node name="Plug2" type="Node2D" parent="LeftPanel/Node3Left" groups=["Slots"]]
 position = Vector2(179.27, 164.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node3Left/Plug2" unique_id=845438085]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node3Left/Plug2"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Plug1" type="Node2D" parent="LeftPanel/Node3Left" unique_id=1123253885 groups=["Slots"]]
+[node name="Plug1" type="Node2D" parent="LeftPanel/Node3Left" groups=["Slots"]]
 position = Vector2(179.27, 189.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node3Left/Plug1" unique_id=578987007]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node3Left/Plug1"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Node2Right" type="Control" parent="LeftPanel" unique_id=2023676072]
+[node name="Node2Right" type="Control" parent="LeftPanel"]
 anchors_preset = 0
 offset_left = -29.2288
 offset_top = 110.715
 offset_right = 10.7712
 offset_bottom = 150.715
 
-[node name="Plug3" type="Node2D" parent="LeftPanel/Node2Right" unique_id=1260178823 groups=["Slots"]]
+[node name="Plug3" type="Node2D" parent="LeftPanel/Node2Right" groups=["Slots"]]
 position = Vector2(179.27, 139.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node2Right/Plug3" unique_id=668518296]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node2Right/Plug3"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Plug2" type="Node2D" parent="LeftPanel/Node2Right" unique_id=604700318 groups=["Slots"]]
+[node name="Plug2" type="Node2D" parent="LeftPanel/Node2Right" groups=["Slots"]]
 position = Vector2(179.27, 164.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node2Right/Plug2" unique_id=714955895]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node2Right/Plug2"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Plug1" type="Node2D" parent="LeftPanel/Node2Right" unique_id=298131676 groups=["Slots"]]
+[node name="Plug1" type="Node2D" parent="LeftPanel/Node2Right" groups=["Slots"]]
 position = Vector2(179.27, 189.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node2Right/Plug1" unique_id=1030338078]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node2Right/Plug1"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Node2Left" type="Control" parent="LeftPanel" unique_id=1287494027]
+[node name="Node2Left" type="Control" parent="LeftPanel"]
 anchors_preset = 0
 offset_left = -122.761
 offset_top = 110.715
 offset_right = -82.7609
 offset_bottom = 150.715
 
-[node name="Plug3" type="Node2D" parent="LeftPanel/Node2Left" unique_id=363221664 groups=["Slots"]]
+[node name="Plug3" type="Node2D" parent="LeftPanel/Node2Left" groups=["Slots"]]
 position = Vector2(179.27, 139.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node2Left/Plug3" unique_id=1904517014]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node2Left/Plug3"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Plug2" type="Node2D" parent="LeftPanel/Node2Left" unique_id=97811675 groups=["Slots"]]
+[node name="Plug2" type="Node2D" parent="LeftPanel/Node2Left" groups=["Slots"]]
 position = Vector2(179.27, 164.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node2Left/Plug2" unique_id=1272394300]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node2Left/Plug2"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Plug1" type="Node2D" parent="LeftPanel/Node2Left" unique_id=1505944811 groups=["Slots"]]
+[node name="Plug1" type="Node2D" parent="LeftPanel/Node2Left" groups=["Slots"]]
 position = Vector2(179.27, 189.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node2Left/Plug1" unique_id=1303704585]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node2Left/Plug1"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Node1Right" type="Control" parent="LeftPanel" unique_id=907427979]
+[node name="Node1Right" type="Control" parent="LeftPanel"]
 anchors_preset = 0
 offset_left = -29.2288
 offset_top = 251.786
 offset_right = 10.7712
 offset_bottom = 291.786
 
-[node name="Plug3" type="Node2D" parent="LeftPanel/Node1Right" unique_id=1569277674 groups=["Slots"]]
+[node name="Plug3" type="Node2D" parent="LeftPanel/Node1Right" groups=["Slots"]]
 position = Vector2(179.27, 139.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node1Right/Plug3" unique_id=1834226439]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node1Right/Plug3"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Plug2" type="Node2D" parent="LeftPanel/Node1Right" unique_id=1787666139 groups=["Slots"]]
+[node name="Plug2" type="Node2D" parent="LeftPanel/Node1Right" groups=["Slots"]]
 position = Vector2(179.27, 164.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node1Right/Plug2" unique_id=1531819905]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node1Right/Plug2"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Plug1" type="Node2D" parent="LeftPanel/Node1Right" unique_id=2064224353 groups=["Slots"]]
+[node name="Plug1" type="Node2D" parent="LeftPanel/Node1Right" groups=["Slots"]]
 position = Vector2(179.27, 189.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node1Right/Plug1" unique_id=428349803]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node1Right/Plug1"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Node1Left" type="Control" parent="LeftPanel" unique_id=173288828]
+[node name="Node1Left" type="Control" parent="LeftPanel"]
 anchors_preset = 0
 offset_left = -122.761
 offset_top = 251.786
 offset_right = -82.7609
 offset_bottom = 291.786
 
-[node name="Plug3" type="Node2D" parent="LeftPanel/Node1Left" unique_id=1965831601 groups=["Slots"]]
+[node name="Plug3" type="Node2D" parent="LeftPanel/Node1Left" groups=["Slots"]]
 position = Vector2(179.27, 139.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node1Left/Plug3" unique_id=312601360]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node1Left/Plug3"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Plug2" type="Node2D" parent="LeftPanel/Node1Left" unique_id=485103164 groups=["Slots"]]
+[node name="Plug2" type="Node2D" parent="LeftPanel/Node1Left" groups=["Slots"]]
 position = Vector2(179.27, 164.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node1Left/Plug2" unique_id=2120969277]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node1Left/Plug2"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="Plug1" type="Node2D" parent="LeftPanel/Node1Left" unique_id=1698183361 groups=["Slots"]]
+[node name="Plug1" type="Node2D" parent="LeftPanel/Node1Left" groups=["Slots"]]
 position = Vector2(179.27, 189.286)
 scale = Vector2(1.94859, 1.78572)
 
-[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node1Left/Plug1" unique_id=1763045237]
+[node name="ColorRect" type="ColorRect" parent="LeftPanel/Node1Left/Plug1"]
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 4.0
 offset_bottom = 4.0
 color = Color(0.0392157, 0.0392157, 0.0862745, 1)
 
-[node name="RightPanel" type="ColorRect" parent="." unique_id=1674514262]
+[node name="RightPanel" type="ColorRect" parent="."]
 offset_left = 130.0
 offset_top = 14.0
 offset_right = 365.0
@@ -272,323 +272,323 @@ scale = Vector2(0.513193, 0.559999)
 mouse_filter = 2
 color = Color(0.152941, 0.160784, 0.219608, 1)
 
-[node name="Node1Label" type="RichTextLabel" parent="." unique_id=340292692]
+[node name="Node1Label" type="RichTextLabel" parent="."]
 offset_left = 55.0
 offset_top = 220.0
 offset_right = 111.0
 offset_bottom = 308.0
 scale = Vector2(0.513193, 0.559999)
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 64
 theme_override_font_sizes/italics_font_size = 1
 theme_override_font_sizes/mono_font_size = 1
+theme_override_font_sizes/normal_font_size = 64
 text = "1"
 
-[node name="Node2Label" type="RichTextLabel" parent="." unique_id=1438243922]
+[node name="Node2Label" type="RichTextLabel" parent="."]
 offset_left = 55.0
 offset_top = 142.0
 offset_right = 111.0
 offset_bottom = 230.0
 scale = Vector2(0.513193, 0.559999)
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 64
 theme_override_font_sizes/italics_font_size = 1
 theme_override_font_sizes/mono_font_size = 1
+theme_override_font_sizes/normal_font_size = 64
 text = "2"
 
-[node name="Node3Label" type="RichTextLabel" parent="." unique_id=1441296886]
+[node name="Node3Label" type="RichTextLabel" parent="."]
 offset_left = 56.0
 offset_top = 66.0
 offset_right = 112.0
 offset_bottom = 154.0
 scale = Vector2(0.513193, 0.559999)
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 64
 theme_override_font_sizes/italics_font_size = 1
 theme_override_font_sizes/mono_font_size = 1
+theme_override_font_sizes/normal_font_size = 64
 text = "3"
 
-[node name="LeftLabel" type="RichTextLabel" parent="." unique_id=2009526066]
+[node name="LeftLabel" type="RichTextLabel" parent="."]
 offset_left = 32.0
 offset_top = 37.0
 offset_right = 59.0
 offset_bottom = 92.0
 scale = Vector2(0.513193, 0.559999)
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 36
 theme_override_font_sizes/italics_font_size = 1
 theme_override_font_sizes/mono_font_size = 1
+theme_override_font_sizes/normal_font_size = 36
 text = "L"
 
-[node name="RightLabel" type="RichTextLabel" parent="." unique_id=89707523]
+[node name="RightLabel" type="RichTextLabel" parent="."]
 offset_left = 89.0
 offset_top = 37.0
 offset_right = 116.0
 offset_bottom = 92.0
 scale = Vector2(0.513193, 0.559999)
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 36
 theme_override_font_sizes/italics_font_size = 1
 theme_override_font_sizes/mono_font_size = 1
+theme_override_font_sizes/normal_font_size = 36
 text = "R"
 
-[node name="Plug1Label" type="RichTextLabel" parent="." unique_id=2141051583]
+[node name="Plug1Label" type="RichTextLabel" parent="."]
 offset_left = 219.0
 offset_top = 139.0
 offset_right = 275.0
 offset_bottom = 227.0
 scale = Vector2(0.513193, 0.559999)
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 48
 theme_override_font_sizes/italics_font_size = 1
 theme_override_font_sizes/mono_font_size = 1
+theme_override_font_sizes/normal_font_size = 48
 text = "1"
 
-[node name="Plug2Label" type="RichTextLabel" parent="." unique_id=191122056]
+[node name="Plug2Label" type="RichTextLabel" parent="."]
 offset_left = 219.0
 offset_top = 83.0
 offset_right = 275.0
 offset_bottom = 171.0
 scale = Vector2(0.513193, 0.559999)
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 48
 theme_override_font_sizes/italics_font_size = 1
 theme_override_font_sizes/mono_font_size = 1
+theme_override_font_sizes/normal_font_size = 48
 text = "2"
 
-[node name="Plug3Label" type="RichTextLabel" parent="." unique_id=724476595]
+[node name="Plug3Label" type="RichTextLabel" parent="."]
 offset_left = 219.0
 offset_top = 28.0
 offset_right = 275.0
 offset_bottom = 116.0
 scale = Vector2(0.513193, 0.559999)
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 48
 theme_override_font_sizes/italics_font_size = 1
 theme_override_font_sizes/mono_font_size = 1
+theme_override_font_sizes/normal_font_size = 48
 text = "3"
 
-[node name="StartLabel" type="RichTextLabel" parent="." unique_id=970347046]
+[node name="StartLabel" type="RichTextLabel" parent="."]
 offset_left = 203.0
 offset_top = 192.0
 offset_right = 294.0
 offset_bottom = 280.0
 scale = Vector2(0.513193, 0.559999)
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 24
 theme_override_font_sizes/italics_font_size = 1
 theme_override_font_sizes/mono_font_size = 1
+theme_override_font_sizes/normal_font_size = 24
 text = "START"
 
-[node name="Button" type="Button" parent="." unique_id=280789870]
+[node name="Button" type="Button" parent="."]
 z_index = 5
 offset_left = 167.0
 offset_top = 267.0
 offset_right = 221.0
 offset_bottom = 294.0
 
-[node name="tapeTex" type="Sprite2D" parent="Button" unique_id=377538170]
+[node name="tapeTex" type="Sprite2D" parent="Button"]
 position = Vector2(25, -10)
 
-[node name="Arrow" type="Sprite2D" parent="Button" unique_id=1120655458]
+[node name="Arrow" type="Sprite2D" parent="Button"]
 position = Vector2(-20, -15)
 
-[node name="LineStart" type="Node2D" parent="." unique_id=615944724]
+[node name="LineStart" type="Node2D" parent="."]
 
-[node name="DragPlug" type="Area2D" parent="LineStart" unique_id=1225488659]
+[node name="DragPlug" type="Area2D" parent="LineStart"]
 position = Vector2(192, 201)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LineStart/DragPlug" unique_id=269687910]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LineStart/DragPlug"]
 shape = SubResource("RectangleShape2D_af6lf")
 debug_color = Color(1, 1, 1, 0.42)
 
-[node name="LineShadow" type="Line2D" parent="LineStart" unique_id=1948845767]
+[node name="LineShadow" type="Line2D" parent="LineStart"]
 position = Vector2(13, 0)
 width = 1.0
 default_color = Color(0.972549, 0.898039, 0.843137, 1)
 
-[node name="LineMain" type="Line2D" parent="LineStart" unique_id=492026373]
+[node name="LineMain" type="Line2D" parent="LineStart"]
 position = Vector2(13, 0)
 width = 1.0
 default_color = Color(0.960784, 0.984314, 1, 1)
 
-[node name="Plug1s" type="Control" parent="." unique_id=127360285]
+[node name="Plug1s" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="LineWhite" type="Node2D" parent="Plug1s" unique_id=291801380 groups=["Plug"]]
+[node name="LineWhite" type="Node2D" parent="Plug1s" groups=["Plug"]]
 
-[node name="DragPlug" type="Area2D" parent="Plug1s/LineWhite" unique_id=86827699]
+[node name="DragPlug" type="Area2D" parent="Plug1s/LineWhite"]
 position = Vector2(203, 172)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug1s/LineWhite/DragPlug" unique_id=185026804]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug1s/LineWhite/DragPlug"]
 z_index = 2
 shape = SubResource("RectangleShape2D_af6lf")
 debug_color = Color(1, 1, 1, 0.42)
 
-[node name="LineMain" type="Line2D" parent="Plug1s/LineWhite" unique_id=1720971597]
+[node name="LineMain" type="Line2D" parent="Plug1s/LineWhite"]
 z_index = 2
 position = Vector2(13, 0)
 width = 1.0
 default_color = Color(0.960784, 0.984314, 1, 1)
 
-[node name="LinePink" type="Node2D" parent="Plug1s" unique_id=1336698412 groups=["Plug"]]
+[node name="LinePink" type="Node2D" parent="Plug1s" groups=["Plug"]]
 
-[node name="DragPlug" type="Area2D" parent="Plug1s/LinePink" unique_id=989591597]
+[node name="DragPlug" type="Area2D" parent="Plug1s/LinePink"]
 position = Vector2(203, 161)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug1s/LinePink/DragPlug" unique_id=890544884]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug1s/LinePink/DragPlug"]
 z_index = 2
 shape = SubResource("RectangleShape2D_af6lf")
 debug_color = Color(1, 1, 1, 0.42)
 
-[node name="LineMain" type="Line2D" parent="Plug1s/LinePink" unique_id=1994436153]
+[node name="LineMain" type="Line2D" parent="Plug1s/LinePink"]
 z_index = 2
 position = Vector2(13, 0)
 width = 1.0
 default_color = Color(0.960784, 0.984314, 1, 1)
 
-[node name="LineRed" type="Node2D" parent="Plug1s" unique_id=1611815696 groups=["Plug"]]
+[node name="LineRed" type="Node2D" parent="Plug1s" groups=["Plug"]]
 
-[node name="DragPlug" type="Area2D" parent="Plug1s/LineRed" unique_id=961027425]
+[node name="DragPlug" type="Area2D" parent="Plug1s/LineRed"]
 position = Vector2(203, 150)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug1s/LineRed/DragPlug" unique_id=322763845]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug1s/LineRed/DragPlug"]
 z_index = 2
 shape = SubResource("RectangleShape2D_af6lf")
 debug_color = Color(1, 1, 1, 0.42)
 
-[node name="LineMain" type="Line2D" parent="Plug1s/LineRed" unique_id=490947454]
+[node name="LineMain" type="Line2D" parent="Plug1s/LineRed"]
 z_index = 2
 position = Vector2(13, 0)
 width = 1.0
 default_color = Color(0.960784, 0.984314, 1, 1)
 
-[node name="Plug2s" type="Control" parent="." unique_id=1079124711]
+[node name="Plug2s" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="LineWhite" type="Node2D" parent="Plug2s" unique_id=805776216 groups=["Plug"]]
+[node name="LineWhite" type="Node2D" parent="Plug2s" groups=["Plug"]]
 
-[node name="DragPlug" type="Area2D" parent="Plug2s/LineWhite" unique_id=104128466]
+[node name="DragPlug" type="Area2D" parent="Plug2s/LineWhite"]
 position = Vector2(204, 114)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug2s/LineWhite/DragPlug" unique_id=1982017284]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug2s/LineWhite/DragPlug"]
 z_index = 2
 shape = SubResource("RectangleShape2D_af6lf")
 debug_color = Color(1, 1, 1, 0.42)
 
-[node name="LineMain" type="Line2D" parent="Plug2s/LineWhite" unique_id=555141148]
+[node name="LineMain" type="Line2D" parent="Plug2s/LineWhite"]
 z_index = 2
 position = Vector2(13, 0)
 width = 1.0
 default_color = Color(0.960784, 0.984314, 1, 1)
 
-[node name="LinePink" type="Node2D" parent="Plug2s" unique_id=890298787 groups=["Plug"]]
+[node name="LinePink" type="Node2D" parent="Plug2s" groups=["Plug"]]
 
-[node name="DragPlug" type="Area2D" parent="Plug2s/LinePink" unique_id=1342550138]
+[node name="DragPlug" type="Area2D" parent="Plug2s/LinePink"]
 position = Vector2(204, 103)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug2s/LinePink/DragPlug" unique_id=1137082880]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug2s/LinePink/DragPlug"]
 z_index = 2
 shape = SubResource("RectangleShape2D_af6lf")
 debug_color = Color(1, 1, 1, 0.42)
 
-[node name="LineMain" type="Line2D" parent="Plug2s/LinePink" unique_id=1622664190]
+[node name="LineMain" type="Line2D" parent="Plug2s/LinePink"]
 z_index = 2
 position = Vector2(13, 0)
 width = 1.0
 default_color = Color(0.960784, 0.984314, 1, 1)
 
-[node name="LineRed" type="Node2D" parent="Plug2s" unique_id=770810574 groups=["Plug"]]
+[node name="LineRed" type="Node2D" parent="Plug2s" groups=["Plug"]]
 
-[node name="DragPlug" type="Area2D" parent="Plug2s/LineRed" unique_id=1935298162]
+[node name="DragPlug" type="Area2D" parent="Plug2s/LineRed"]
 position = Vector2(204, 92)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug2s/LineRed/DragPlug" unique_id=663884300]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug2s/LineRed/DragPlug"]
 z_index = 2
 shape = SubResource("RectangleShape2D_af6lf")
 debug_color = Color(1, 1, 1, 0.42)
 
-[node name="LineMain" type="Line2D" parent="Plug2s/LineRed" unique_id=1232615702]
+[node name="LineMain" type="Line2D" parent="Plug2s/LineRed"]
 z_index = 2
 position = Vector2(13, 0)
 width = 1.0
 default_color = Color(0.960784, 0.984314, 1, 1)
 
-[node name="Plug3s" type="Control" parent="." unique_id=2074010202]
+[node name="Plug3s" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="LineWhite" type="Node2D" parent="Plug3s" unique_id=810495936 groups=["Plug"]]
+[node name="LineWhite" type="Node2D" parent="Plug3s" groups=["Plug"]]
 
-[node name="DragPlug" type="Area2D" parent="Plug3s/LineWhite" unique_id=37979733]
+[node name="DragPlug" type="Area2D" parent="Plug3s/LineWhite"]
 position = Vector2(204, 58)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug3s/LineWhite/DragPlug" unique_id=1540177813]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug3s/LineWhite/DragPlug"]
 z_index = 2
 shape = SubResource("RectangleShape2D_af6lf")
 debug_color = Color(1, 1, 1, 0.42)
 
-[node name="LineMain" type="Line2D" parent="Plug3s/LineWhite" unique_id=121008619]
+[node name="LineMain" type="Line2D" parent="Plug3s/LineWhite"]
 z_index = 2
 position = Vector2(13, 0)
 width = 1.0
 default_color = Color(0.960784, 0.984314, 1, 1)
 
-[node name="LinePink" type="Node2D" parent="Plug3s" unique_id=380985745 groups=["Plug"]]
+[node name="LinePink" type="Node2D" parent="Plug3s" groups=["Plug"]]
 
-[node name="DragPlug" type="Area2D" parent="Plug3s/LinePink" unique_id=1887270572]
+[node name="DragPlug" type="Area2D" parent="Plug3s/LinePink"]
 position = Vector2(204, 47)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug3s/LinePink/DragPlug" unique_id=1221959813]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug3s/LinePink/DragPlug"]
 z_index = 2
 shape = SubResource("RectangleShape2D_af6lf")
 debug_color = Color(1, 1, 1, 0.42)
 
-[node name="LineMain" type="Line2D" parent="Plug3s/LinePink" unique_id=1496656484]
+[node name="LineMain" type="Line2D" parent="Plug3s/LinePink"]
 z_index = 2
 position = Vector2(13, 0)
 width = 1.0
 default_color = Color(0.960784, 0.984314, 1, 1)
 
-[node name="LineRed" type="Node2D" parent="Plug3s" unique_id=1480223908 groups=["Plug"]]
+[node name="LineRed" type="Node2D" parent="Plug3s" groups=["Plug"]]
 
-[node name="DragPlug" type="Area2D" parent="Plug3s/LineRed" unique_id=1364694804]
+[node name="DragPlug" type="Area2D" parent="Plug3s/LineRed"]
 position = Vector2(204, 36)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug3s/LineRed/DragPlug" unique_id=2033405656]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plug3s/LineRed/DragPlug"]
 z_index = 2
 shape = SubResource("RectangleShape2D_af6lf")
 debug_color = Color(1, 1, 1, 0.42)
 
-[node name="LineMain" type="Line2D" parent="Plug3s/LineRed" unique_id=364285713]
+[node name="LineMain" type="Line2D" parent="Plug3s/LineRed"]
 z_index = 2
 position = Vector2(13, 0)
 width = 1.0
 default_color = Color(0.960784, 0.984314, 1, 1)
 
-[node name="Lights" type="Node2D" parent="." unique_id=709729817]
+[node name="Lights" type="Node2D" parent="."]
 
-[node name="NodeLight1" type="ColorRect" parent="Lights" unique_id=1959098137]
+[node name="NodeLight1" type="ColorRect" parent="Lights"]
 offset_left = 60.0
 offset_top = 217.0
 offset_right = 71.0
 offset_bottom = 228.0
 
-[node name="NodeLight2" type="ColorRect" parent="Lights" unique_id=168849657]
+[node name="NodeLight2" type="ColorRect" parent="Lights"]
 offset_left = 60.0
 offset_top = 138.0
 offset_right = 71.0
 offset_bottom = 149.0
 
-[node name="NodeLight3" type="ColorRect" parent="Lights" unique_id=600477722]
+[node name="NodeLight3" type="ColorRect" parent="Lights"]
 offset_left = 60.0
 offset_top = 62.0
 offset_right = 71.0

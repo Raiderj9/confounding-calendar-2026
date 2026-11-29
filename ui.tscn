@@ -1,0 +1,952 @@
+[gd_scene load_steps=21 format=3 uid="uid://btfee1ac85fhy"]
+
+[ext_resource type="Texture2D" uid="uid://cnw62mhku4o27" path="res://Sprites/BaseUI.png" id="1_n5ude"]
+[ext_resource type="Texture2D" uid="uid://catlthl5rpmvj" path="res://Sprites/Sample.png" id="1_y4yjw"]
+[ext_resource type="Texture2D" uid="uid://ut23fvyw1pbn" path="res://Sprites/slotNo.png" id="3_cxd00"]
+[ext_resource type="Script" uid="uid://xyu5bje8nvjg" path="res://Beaver/plugNode.gd" id="3_gs482"]
+[ext_resource type="Script" uid="uid://baghx372u3g6w" path="res://Beaver/NodeLight.gd" id="4_cxd00"]
+[ext_resource type="Texture2D" uid="uid://cohuml6cas4tn" path="res://Sprites/bulbOff.png" id="5_cxd00"]
+[ext_resource type="Texture2D" uid="uid://bxpch73r506yh" path="res://Sprites/plugWhite.png" id="5_waa4j"]
+[ext_resource type="Script" uid="uid://6ldt6taxkjbr" path="res://Beaver/draw_line.gd" id="7_nvb2n"]
+[ext_resource type="Texture2D" uid="uid://yv4jk00mro6l" path="res://Sprites/plugBanana.png" id="8_ok7cu"]
+[ext_resource type="Script" uid="uid://c0or52p81s25k" path="res://Beaver/drag_plug.gd" id="8_os5c7"]
+[ext_resource type="Texture2D" uid="uid://cy1hldx5704t5" path="res://Sprites/plugPink.png" id="9_e2l4f"]
+[ext_resource type="Texture2D" uid="uid://8m8kji5q1kb4" path="res://Sprites/plugRed.png" id="10_n5rqp"]
+[ext_resource type="Script" uid="uid://by2a1yga7byo2" path="res://PlugLight.gd" id="11_etlur"]
+[ext_resource type="Texture2D" uid="uid://c6htf8oyvbfad" path="res://Sprites/plugBlack.png" id="11_n5rqp"]
+[ext_resource type="Script" uid="uid://4vmgqajfk4me" path="res://Beaver/buttonTape.gd" id="11_sosvr"]
+[ext_resource type="Texture2D" uid="uid://ccjllrp43c8n1" path="res://Sprites/arrow.png" id="16_7rqds"]
+[ext_resource type="Texture2D" uid="uid://dqn4oaiurpsu5" path="res://Sprites/buttonOff.png" id="17_os5c7"]
+[ext_resource type="Texture2D" uid="uid://dmdf011dj4npr" path="res://Sprites/buttonOn.png" id="18_b2p7n"]
+[ext_resource type="Script" uid="uid://bx615w356anpl" path="res://array_draw.gd" id="18_vkygq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ok7cu"]
+size = Vector2(16.7487, 4.19162)
+
+[node name="UI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Sample" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(576, 324)
+texture = ExtResource("1_y4yjw")
+
+[node name="UIBase" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(576, 324)
+texture = ExtResource("1_n5ude")
+
+[node name="ColorRect" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.663
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -393.664
+offset_top = 15.0
+offset_right = -518.0
+offset_bottom = -332.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DisplayPanel" type="Control" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -115.0
+offset_top = 53.0
+offset_right = 168.0
+offset_bottom = -310.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MoveTutorial" type="RichTextLabel" parent="ColorRect/DisplayPanel"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.075
+anchor_top = -3.263
+anchor_right = 1.071
+anchor_bottom = -1.766
+offset_left = -53.1951
+offset_top = 934.33
+offset_right = -799.672
+offset_bottom = 682.875
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.207453
+theme_override_colors/default_color = Color(0.152941, 0.160784, 0.219608, 1)
+theme_override_colors/font_outline_color = Color(0.0392157, 0.0392157, 0.0862745, 1)
+theme_override_constants/outline_size = 13
+theme_override_constants/line_separation = -16
+theme_override_font_sizes/normal_font_size = 24
+text = "W
+ASD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ActionTutorial" type="RichTextLabel" parent="ColorRect/DisplayPanel"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -141.949
+offset_top = 285.0
+offset_right = -585.999
+offset_bottom = 135.499
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.992157, 0.054902, 0.270588, 1)
+theme_override_colors/font_outline_color = Color(0.0392157, 0.0392157, 0.0862745, 1)
+theme_override_constants/outline_size = 36
+theme_override_font_sizes/normal_font_size = 24
+text = "X to Advance"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="RichTextLabel" parent="ColorRect/DisplayPanel"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.075
+anchor_top = -3.263
+anchor_right = 1.071
+anchor_bottom = -1.766
+offset_left = -52.1951
+offset_top = 1165.33
+offset_right = -702.673
+offset_bottom = 913.873
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.152941, 0.160784, 0.219608, 1)
+theme_override_colors/font_outline_color = Color(0.0392157, 0.0392157, 0.0862745, 1)
+theme_override_constants/outline_size = 13
+theme_override_constants/line_separation = -16
+theme_override_font_sizes/normal_font_size = 24
+text = "Z -     undo
+R -  restart"
+tab_size = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeftPanel" type="Control" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.99999
+offset_top = 6.00003
+offset_right = -77.5118
+offset_bottom = 475.073
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NodeA" type="Control" parent="ColorRect/LeftPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0001
+offset_top = 64.0
+offset_right = -134.55
+offset_bottom = -914.573
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Node3Right" type="Control" parent="ColorRect/LeftPanel/NodeA"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.12126
+offset_top = -0.000101724
+offset_right = 1.12126
+offset_bottom = -9.91821e-05
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Plug3" type="Sprite2D" parent="ColorRect/LeftPanel/NodeA/Node3Right" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-444.121, 326)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+isRight = true
+nodeNum = 1
+
+[node name="Plug2" type="Sprite2D" parent="ColorRect/LeftPanel/NodeA/Node3Right" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-444.121, 342)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+isRight = true
+nodeNum = 1
+
+[node name="Plug1" type="Sprite2D" parent="ColorRect/LeftPanel/NodeA/Node3Right" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-444.121, 358)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+isRight = true
+nodeNum = 1
+
+[node name="Node3Left" type="Control" parent="ColorRect/LeftPanel/NodeA"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Plug3" type="Sprite2D" parent="ColorRect/LeftPanel/NodeA/Node3Left" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-509, 326)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+nodeNum = 1
+
+[node name="Plug2" type="Sprite2D" parent="ColorRect/LeftPanel/NodeA/Node3Left" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-509, 342)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+nodeNum = 1
+
+[node name="Plug1" type="Sprite2D" parent="ColorRect/LeftPanel/NodeA/Node3Left" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-509, 358)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+nodeNum = 1
+
+[node name="NodeLight2" type="Sprite2D" parent="ColorRect/LeftPanel/NodeA"]
+texture_filter = 1
+position = Vector2(-476, 313)
+texture = ExtResource("5_cxd00")
+script = ExtResource("4_cxd00")
+thisNode = 1
+
+[node name="NodeB" type="Control" parent="ColorRect/LeftPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 71.0001
+offset_top = 194.0
+offset_right = -135.55
+offset_bottom = -784.573
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Node3Right" type="Control" parent="ColorRect/LeftPanel/NodeB"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -167.938
+offset_bottom = -115.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Plug3" type="Sprite2D" parent="ColorRect/LeftPanel/NodeB/Node3Right" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-442, 131)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+isRight = true
+nodeNum = 2
+
+[node name="Plug2" type="Sprite2D" parent="ColorRect/LeftPanel/NodeB/Node3Right" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-442, 147)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+isRight = true
+nodeNum = 2
+
+[node name="Plug1" type="Sprite2D" parent="ColorRect/LeftPanel/NodeB/Node3Right" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-442, 163)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+isRight = true
+nodeNum = 2
+
+[node name="Node3Left" type="Control" parent="ColorRect/LeftPanel/NodeB"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -167.938
+offset_bottom = -115.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Plug3" type="Sprite2D" parent="ColorRect/LeftPanel/NodeB/Node3Left" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-508, 131)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+nodeNum = 2
+
+[node name="Plug2" type="Sprite2D" parent="ColorRect/LeftPanel/NodeB/Node3Left" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-508, 147)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+nodeNum = 2
+
+[node name="Plug1" type="Sprite2D" parent="ColorRect/LeftPanel/NodeB/Node3Left" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-508, 163)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+nodeNum = 2
+
+[node name="NodeLight2" type="Sprite2D" parent="ColorRect/LeftPanel/NodeB"]
+texture_filter = 1
+position = Vector2(-475, 118)
+texture = ExtResource("5_cxd00")
+script = ExtResource("4_cxd00")
+thisNode = 2
+
+[node name="NodeC" type="Control" parent="ColorRect/LeftPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 77.0001
+offset_top = 325.0
+offset_right = -129.55
+offset_bottom = -653.573
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Node3Right" type="Control" parent="ColorRect/LeftPanel/NodeC"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Plug3" type="Sprite2D" parent="ColorRect/LeftPanel/NodeC/Node3Right" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-448, -66)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+isRight = true
+nodeNum = 3
+
+[node name="Plug2" type="Sprite2D" parent="ColorRect/LeftPanel/NodeC/Node3Right" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-448, -50)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+isRight = true
+nodeNum = 3
+
+[node name="Plug1" type="Sprite2D" parent="ColorRect/LeftPanel/NodeC/Node3Right" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-448, -34)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+isRight = true
+nodeNum = 3
+
+[node name="Node3Left" type="Control" parent="ColorRect/LeftPanel/NodeC"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Plug3" type="Sprite2D" parent="ColorRect/LeftPanel/NodeC/Node3Left" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-514, -66)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+nodeNum = 3
+
+[node name="Plug2" type="Sprite2D" parent="ColorRect/LeftPanel/NodeC/Node3Left" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-514, -50)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+nodeNum = 3
+
+[node name="Plug1" type="Sprite2D" parent="ColorRect/LeftPanel/NodeC/Node3Left" groups=["Slots"]]
+texture_filter = 1
+position = Vector2(-514, -34)
+texture = ExtResource("3_cxd00")
+script = ExtResource("3_gs482")
+nodeNum = 3
+
+[node name="NodeLight2" type="Sprite2D" parent="ColorRect/LeftPanel/NodeC"]
+texture_filter = 1
+position = Vector2(-481, -79)
+texture = ExtResource("5_cxd00")
+script = ExtResource("4_cxd00")
+thisNode = 3
+
+[node name="RightPanel" type="Control" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 624.0
+offset_top = -216.0
+offset_right = 653.506
+offset_bottom = 251.288
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NodeA" type="Control" parent="ColorRect/RightPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Plugs" type="Control" parent="ColorRect/RightPanel/NodeA"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1139.92
+offset_top = 582.144
+offset_right = -1311.43
+offset_bottom = -344.144
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LineWhite" type="Node2D" parent="ColorRect/RightPanel/NodeA/Plugs" groups=["Plug"]]
+position = Vector2(250.184, -15.1438)
+script = ExtResource("7_nvb2n")
+color = Color(0.972549, 0.898039, 0.843137, 1)
+linkNode = 1
+
+[node name="DragPlug" type="Area2D" parent="ColorRect/RightPanel/NodeA/Plugs/LineWhite"]
+position = Vector2(-25.2639, 3.99982)
+script = ExtResource("8_os5c7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/RightPanel/NodeA/Plugs/LineWhite/DragPlug"]
+z_index = 2
+position = Vector2(12, 0)
+scale = Vector2(1.67, 1.67)
+shape = SubResource("RectangleShape2D_ok7cu")
+debug_color = Color(1, 1, 1, 0.42)
+
+[node name="Plug" type="Sprite2D" parent="ColorRect/RightPanel/NodeA/Plugs/LineWhite/DragPlug"]
+texture_filter = 1
+position = Vector2(17, -1)
+texture = ExtResource("5_waa4j")
+
+[node name="Banana" type="Sprite2D" parent="ColorRect/RightPanel/NodeA/Plugs/LineWhite/DragPlug"]
+texture_filter = 1
+position = Vector2(4, -1)
+texture = ExtResource("8_ok7cu")
+
+[node name="LineMain" type="Line2D" parent="ColorRect/RightPanel/NodeA/Plugs/LineWhite"]
+z_index = 2
+position = Vector2(1.78814e-06, 0)
+width = 1.0
+default_color = Color(0.972549, 0.898039, 0.843137, 1)
+
+[node name="PlugLight" type="Sprite2D" parent="ColorRect/RightPanel/NodeA/Plugs/LineWhite"]
+texture_filter = 1
+position = Vector2(10.7361, 1.99982)
+texture = ExtResource("5_cxd00")
+script = ExtResource("11_etlur")
+
+[node name="LinePink" type="Node2D" parent="ColorRect/RightPanel/NodeA/Plugs" groups=["Plug"]]
+position = Vector2(226.036, 71.4288)
+script = ExtResource("7_nvb2n")
+color = Color(0.996078, 0.352941, 0.560784, 1)
+state = 1
+linkNode = 1
+
+[node name="DragPlug" type="Area2D" parent="ColorRect/RightPanel/NodeA/Plugs/LinePink"]
+position = Vector2(-1.1156, -92.5728)
+script = ExtResource("8_os5c7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/RightPanel/NodeA/Plugs/LinePink/DragPlug"]
+z_index = 2
+position = Vector2(12, 0.999992)
+scale = Vector2(1.67, 1.67)
+shape = SubResource("RectangleShape2D_ok7cu")
+debug_color = Color(1, 1, 1, 0.42)
+
+[node name="Plug" type="Sprite2D" parent="ColorRect/RightPanel/NodeA/Plugs/LinePink/DragPlug"]
+texture_filter = 1
+position = Vector2(17, -7.62939e-06)
+texture = ExtResource("9_e2l4f")
+
+[node name="Banana" type="Sprite2D" parent="ColorRect/RightPanel/NodeA/Plugs/LinePink/DragPlug"]
+texture_filter = 1
+position = Vector2(4, -7.62939e-06)
+texture = ExtResource("8_ok7cu")
+
+[node name="LineMain" type="Line2D" parent="ColorRect/RightPanel/NodeA/Plugs/LinePink"]
+z_index = 2
+position = Vector2(1.78814e-06, 0)
+width = 1.0
+default_color = Color(0.996078, 0.352941, 0.560784, 1)
+
+[node name="PlugLight" type="Sprite2D" parent="ColorRect/RightPanel/NodeA/Plugs/LinePink"]
+texture_filter = 1
+position = Vector2(34.8844, -93.5728)
+texture = ExtResource("5_cxd00")
+script = ExtResource("11_etlur")
+
+[node name="LineRed" type="Node2D" parent="ColorRect/RightPanel/NodeA/Plugs" groups=["Plug"]]
+position = Vector2(226.036, 114.286)
+script = ExtResource("7_nvb2n")
+color = Color(0.54902, 0, 0.0745098, 1)
+state = 2
+linkNode = 1
+
+[node name="DragPlug" type="Area2D" parent="ColorRect/RightPanel/NodeA/Plugs/LineRed"]
+position = Vector2(-1.1156, -145.43)
+script = ExtResource("8_os5c7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/RightPanel/NodeA/Plugs/LineRed/DragPlug"]
+z_index = 2
+position = Vector2(12, 0)
+scale = Vector2(1.67, 1.67)
+shape = SubResource("RectangleShape2D_ok7cu")
+debug_color = Color(1, 1, 1, 0.42)
+
+[node name="Plug" type="Sprite2D" parent="ColorRect/RightPanel/NodeA/Plugs/LineRed/DragPlug"]
+texture_filter = 1
+position = Vector2(17, -1)
+texture = ExtResource("10_n5rqp")
+
+[node name="Banana" type="Sprite2D" parent="ColorRect/RightPanel/NodeA/Plugs/LineRed/DragPlug"]
+texture_filter = 1
+position = Vector2(4, -1)
+texture = ExtResource("8_ok7cu")
+
+[node name="LineMain" type="Line2D" parent="ColorRect/RightPanel/NodeA/Plugs/LineRed"]
+z_index = 2
+position = Vector2(1.78814e-06, 0)
+width = 1.0
+default_color = Color(0.54902, 0, 0.0745098, 1)
+
+[node name="PlugLight" type="Sprite2D" parent="ColorRect/RightPanel/NodeA/Plugs/LineRed"]
+texture_filter = 1
+position = Vector2(34.8844, -147.43)
+texture = ExtResource("5_cxd00")
+script = ExtResource("11_etlur")
+
+[node name="NodeB" type="Control" parent="ColorRect/RightPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Plugs" type="Control" parent="ColorRect/RightPanel/NodeB"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1163.3
+offset_top = 430.358
+offset_right = -1346.81
+offset_bottom = -507.93
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LineWhite" type="Node2D" parent="ColorRect/RightPanel/NodeB/Plugs" groups=["Plug"]]
+position = Vector2(248.3, 101.642)
+script = ExtResource("7_nvb2n")
+color = Color(0.972549, 0.898039, 0.843137, 1)
+linkNode = 2
+
+[node name="DragPlug" type="Area2D" parent="ColorRect/RightPanel/NodeB/Plugs/LineWhite"]
+position = Vector2(0, 7.62939e-06)
+script = ExtResource("8_os5c7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/RightPanel/NodeB/Plugs/LineWhite/DragPlug"]
+z_index = 2
+position = Vector2(12, 0)
+scale = Vector2(1.67, 1.67)
+shape = SubResource("RectangleShape2D_ok7cu")
+debug_color = Color(1, 1, 1, 0.42)
+
+[node name="Plug" type="Sprite2D" parent="ColorRect/RightPanel/NodeB/Plugs/LineWhite/DragPlug"]
+texture_filter = 1
+position = Vector2(17, -1)
+texture = ExtResource("5_waa4j")
+
+[node name="Banana" type="Sprite2D" parent="ColorRect/RightPanel/NodeB/Plugs/LineWhite/DragPlug"]
+texture_filter = 1
+position = Vector2(4, -1)
+texture = ExtResource("8_ok7cu")
+
+[node name="LineMain" type="Line2D" parent="ColorRect/RightPanel/NodeB/Plugs/LineWhite"]
+z_index = 2
+position = Vector2(1.78814e-06, 0)
+width = 1.0
+default_color = Color(0.972549, 0.898039, 0.843137, 1)
+
+[node name="PlugLight" type="Sprite2D" parent="ColorRect/RightPanel/NodeB/Plugs/LineWhite"]
+texture_filter = 1
+position = Vector2(36, -2)
+texture = ExtResource("5_cxd00")
+script = ExtResource("11_etlur")
+
+[node name="LinePink" type="Node2D" parent="ColorRect/RightPanel/NodeB/Plugs" groups=["Plug"]]
+position = Vector2(248.3, 91.642)
+script = ExtResource("7_nvb2n")
+color = Color(0.996078, 0.352941, 0.560784, 1)
+state = 1
+linkNode = 2
+
+[node name="DragPlug" type="Area2D" parent="ColorRect/RightPanel/NodeB/Plugs/LinePink"]
+position = Vector2(0, 7.62939e-06)
+script = ExtResource("8_os5c7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/RightPanel/NodeB/Plugs/LinePink/DragPlug"]
+z_index = 2
+position = Vector2(12, 0)
+scale = Vector2(1.67, 1.67)
+shape = SubResource("RectangleShape2D_ok7cu")
+debug_color = Color(1, 1, 1, 0.42)
+
+[node name="Plug" type="Sprite2D" parent="ColorRect/RightPanel/NodeB/Plugs/LinePink/DragPlug"]
+texture_filter = 1
+position = Vector2(17, -1)
+texture = ExtResource("9_e2l4f")
+
+[node name="Banana" type="Sprite2D" parent="ColorRect/RightPanel/NodeB/Plugs/LinePink/DragPlug"]
+texture_filter = 1
+position = Vector2(4, -1)
+texture = ExtResource("8_ok7cu")
+
+[node name="LineMain" type="Line2D" parent="ColorRect/RightPanel/NodeB/Plugs/LinePink"]
+z_index = 2
+position = Vector2(1.78814e-06, 0)
+width = 1.0
+default_color = Color(0.996078, 0.352941, 0.560784, 1)
+
+[node name="PlugLight" type="Sprite2D" parent="ColorRect/RightPanel/NodeB/Plugs/LinePink"]
+texture_filter = 1
+position = Vector2(36, -2)
+texture = ExtResource("5_cxd00")
+script = ExtResource("11_etlur")
+
+[node name="LineRed" type="Node2D" parent="ColorRect/RightPanel/NodeB/Plugs" groups=["Plug"]]
+position = Vector2(248.3, 81.642)
+script = ExtResource("7_nvb2n")
+color = Color(0.54902, 0, 0.0745098, 1)
+state = 2
+linkNode = 2
+
+[node name="DragPlug" type="Area2D" parent="ColorRect/RightPanel/NodeB/Plugs/LineRed"]
+position = Vector2(0, 7.62939e-06)
+script = ExtResource("8_os5c7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/RightPanel/NodeB/Plugs/LineRed/DragPlug"]
+z_index = 2
+position = Vector2(12, 0)
+scale = Vector2(1.67, 1.67)
+shape = SubResource("RectangleShape2D_ok7cu")
+debug_color = Color(1, 1, 1, 0.42)
+
+[node name="Plug" type="Sprite2D" parent="ColorRect/RightPanel/NodeB/Plugs/LineRed/DragPlug"]
+texture_filter = 1
+position = Vector2(17, -1)
+texture = ExtResource("10_n5rqp")
+
+[node name="Banana" type="Sprite2D" parent="ColorRect/RightPanel/NodeB/Plugs/LineRed/DragPlug"]
+texture_filter = 1
+position = Vector2(4, -1)
+texture = ExtResource("8_ok7cu")
+
+[node name="LineMain" type="Line2D" parent="ColorRect/RightPanel/NodeB/Plugs/LineRed"]
+z_index = 2
+position = Vector2(1.78814e-06, 0)
+width = 1.0
+default_color = Color(0.54902, 0, 0.0745098, 1)
+
+[node name="PlugLight" type="Sprite2D" parent="ColorRect/RightPanel/NodeB/Plugs/LineRed"]
+texture_filter = 1
+position = Vector2(36, -2)
+texture = ExtResource("5_cxd00")
+script = ExtResource("11_etlur")
+
+[node name="NodeC" type="Control" parent="ColorRect/RightPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Plugs" type="Control" parent="ColorRect/RightPanel/NodeC"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1167.0
+offset_top = 268.0
+offset_right = -1340.51
+offset_bottom = -654.288
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LineWhite" type="Node2D" parent="ColorRect/RightPanel/NodeC/Plugs" groups=["Plug"]]
+position = Vector2(226.036, 25.0001)
+script = ExtResource("7_nvb2n")
+color = Color(0.972549, 0.898039, 0.843137, 1)
+linkNode = 3
+
+[node name="DragPlug" type="Area2D" parent="ColorRect/RightPanel/NodeC/Plugs/LineWhite"]
+position = Vector2(25.9644, 200)
+script = ExtResource("8_os5c7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/RightPanel/NodeC/Plugs/LineWhite/DragPlug"]
+z_index = 2
+position = Vector2(12, 0)
+scale = Vector2(1.67, 1.67)
+shape = SubResource("RectangleShape2D_ok7cu")
+debug_color = Color(1, 1, 1, 0.42)
+
+[node name="Plug" type="Sprite2D" parent="ColorRect/RightPanel/NodeC/Plugs/LineWhite/DragPlug"]
+texture_filter = 1
+position = Vector2(17, -1)
+texture = ExtResource("5_waa4j")
+
+[node name="Banana" type="Sprite2D" parent="ColorRect/RightPanel/NodeC/Plugs/LineWhite/DragPlug"]
+texture_filter = 1
+position = Vector2(4, -1)
+texture = ExtResource("8_ok7cu")
+
+[node name="LineMain" type="Line2D" parent="ColorRect/RightPanel/NodeC/Plugs/LineWhite"]
+z_index = 2
+position = Vector2(1.78814e-06, 0)
+width = 1.0
+default_color = Color(0.972549, 0.898039, 0.843137, 1)
+
+[node name="PlugLight" type="Sprite2D" parent="ColorRect/RightPanel/NodeC/Plugs/LineWhite"]
+texture_filter = 1
+position = Vector2(61.9644, 198)
+texture = ExtResource("5_cxd00")
+script = ExtResource("11_etlur")
+
+[node name="LinePink" type="Node2D" parent="ColorRect/RightPanel/NodeC/Plugs" groups=["Plug"]]
+position = Vector2(252, 215)
+script = ExtResource("7_nvb2n")
+color = Color(0.996078, 0.352941, 0.560784, 1)
+state = 1
+linkNode = 3
+
+[node name="DragPlug" type="Area2D" parent="ColorRect/RightPanel/NodeC/Plugs/LinePink"]
+position = Vector2(0, 7.62939e-06)
+script = ExtResource("8_os5c7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/RightPanel/NodeC/Plugs/LinePink/DragPlug"]
+z_index = 2
+position = Vector2(12, 0)
+scale = Vector2(1.67, 1.67)
+shape = SubResource("RectangleShape2D_ok7cu")
+debug_color = Color(1, 1, 1, 0.42)
+
+[node name="Plug" type="Sprite2D" parent="ColorRect/RightPanel/NodeC/Plugs/LinePink/DragPlug"]
+texture_filter = 1
+position = Vector2(17, -1)
+texture = ExtResource("9_e2l4f")
+
+[node name="Banana" type="Sprite2D" parent="ColorRect/RightPanel/NodeC/Plugs/LinePink/DragPlug"]
+texture_filter = 1
+position = Vector2(4, -1)
+texture = ExtResource("8_ok7cu")
+
+[node name="LineMain" type="Line2D" parent="ColorRect/RightPanel/NodeC/Plugs/LinePink"]
+z_index = 2
+position = Vector2(1.78814e-06, 0)
+width = 1.0
+default_color = Color(0.996078, 0.352941, 0.560784, 1)
+
+[node name="PlugLight" type="Sprite2D" parent="ColorRect/RightPanel/NodeC/Plugs/LinePink"]
+texture_filter = 1
+position = Vector2(36, -2)
+texture = ExtResource("5_cxd00")
+script = ExtResource("11_etlur")
+
+[node name="LineRed" type="Node2D" parent="ColorRect/RightPanel/NodeC/Plugs" groups=["Plug"]]
+position = Vector2(226.036, 114.286)
+script = ExtResource("7_nvb2n")
+color = Color(0.54902, 0, 0.0745098, 1)
+state = 2
+linkNode = 3
+
+[node name="DragPlug" type="Area2D" parent="ColorRect/RightPanel/NodeC/Plugs/LineRed"]
+position = Vector2(25.9644, 90.7141)
+script = ExtResource("8_os5c7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/RightPanel/NodeC/Plugs/LineRed/DragPlug"]
+z_index = 2
+position = Vector2(12, 0)
+scale = Vector2(1.67, 1.67)
+shape = SubResource("RectangleShape2D_ok7cu")
+debug_color = Color(1, 1, 1, 0.42)
+
+[node name="Plug" type="Sprite2D" parent="ColorRect/RightPanel/NodeC/Plugs/LineRed/DragPlug"]
+texture_filter = 1
+position = Vector2(17, -1)
+texture = ExtResource("10_n5rqp")
+
+[node name="Banana" type="Sprite2D" parent="ColorRect/RightPanel/NodeC/Plugs/LineRed/DragPlug"]
+texture_filter = 1
+position = Vector2(4, -1)
+texture = ExtResource("8_ok7cu")
+
+[node name="LineMain" type="Line2D" parent="ColorRect/RightPanel/NodeC/Plugs/LineRed"]
+z_index = 2
+position = Vector2(1.78814e-06, 0)
+width = 1.0
+default_color = Color(0.54902, 0, 0.0745098, 1)
+
+[node name="PlugLight" type="Sprite2D" parent="ColorRect/RightPanel/NodeC/Plugs/LineRed"]
+texture_filter = 1
+position = Vector2(61.9644, 88.7141)
+texture = ExtResource("5_cxd00")
+script = ExtResource("11_etlur")
+
+[node name="Init" type="Control" parent="ColorRect/RightPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.79434
+offset_top = 14.2857
+offset_right = -7.79434
+offset_bottom = -930.359
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Plugs" type="Control" parent="ColorRect/RightPanel/Init"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 62.3547
+offset_top = 32.1429
+offset_right = -312.143
+offset_bottom = -30.3572
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LineWhite" type="Node2D" parent="ColorRect/RightPanel/Init/Plugs" node_paths=PackedStringArray("initialPlug") groups=["Plug"]]
+position = Vector2(-1022.56, 615.571)
+script = ExtResource("7_nvb2n")
+color = Color(0.0392157, 0.0392157, 0.0862745, 1)
+linkNode = 1
+initialPlug = NodePath("../../../../LeftPanel/NodeA/Node3Left/Plug3")
+
+[node name="DragPlug" type="Area2D" parent="ColorRect/RightPanel/Init/Plugs/LineWhite"]
+position = Vector2(38.4453, -64.5013)
+script = ExtResource("8_os5c7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ColorRect/RightPanel/Init/Plugs/LineWhite/DragPlug"]
+z_index = 2
+position = Vector2(12, 0)
+scale = Vector2(1.67, 1.67)
+shape = SubResource("RectangleShape2D_ok7cu")
+debug_color = Color(1, 1, 1, 0.42)
+
+[node name="Plug" type="Sprite2D" parent="ColorRect/RightPanel/Init/Plugs/LineWhite/DragPlug"]
+texture_filter = 1
+position = Vector2(17, -1)
+texture = ExtResource("11_n5rqp")
+
+[node name="Banana" type="Sprite2D" parent="ColorRect/RightPanel/Init/Plugs/LineWhite/DragPlug"]
+texture_filter = 1
+position = Vector2(4, -1)
+texture = ExtResource("8_ok7cu")
+
+[node name="LineMain" type="Line2D" parent="ColorRect/RightPanel/Init/Plugs/LineWhite"]
+z_index = 2
+position = Vector2(1.78814e-06, 0)
+width = 1.0
+default_color = Color(0.972549, 0.898039, 0.843137, 1)
+
+[node name="TextureButton" type="TextureButton" parent="ColorRect/RightPanel" groups=["Tape"]]
+texture_filter = 1
+layout_mode = 0
+offset_left = -925.0
+offset_top = 634.0
+offset_right = -860.0
+offset_bottom = 674.0
+texture_normal = ExtResource("17_os5c7")
+texture_pressed = ExtResource("18_b2p7n")
+script = ExtResource("11_sosvr")
+
+[node name="tapeTex" type="Sprite2D" parent="ColorRect/RightPanel/TextureButton"]
+position = Vector2(-14, -15)
+script = ExtResource("18_vkygq")
+
+[node name="Arrow" type="Sprite2D" parent="ColorRect/RightPanel/TextureButton"]
+texture_filter = 1
+position = Vector2(31, -18)
+texture = ExtResource("16_7rqds")
+
+[connection signal="mouse_entered" from="ColorRect/RightPanel/NodeA/Plugs/LineWhite/DragPlug" to="ColorRect/RightPanel/NodeA/Plugs/LineWhite/DragPlug" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/RightPanel/NodeA/Plugs/LineWhite/DragPlug" to="ColorRect/RightPanel/NodeA/Plugs/LineWhite/DragPlug" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="ColorRect/RightPanel/NodeA/Plugs/LinePink/DragPlug" to="ColorRect/RightPanel/NodeA/Plugs/LinePink/DragPlug" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/RightPanel/NodeA/Plugs/LinePink/DragPlug" to="ColorRect/RightPanel/NodeA/Plugs/LinePink/DragPlug" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="ColorRect/RightPanel/NodeA/Plugs/LineRed/DragPlug" to="ColorRect/RightPanel/NodeA/Plugs/LineRed/DragPlug" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/RightPanel/NodeA/Plugs/LineRed/DragPlug" to="ColorRect/RightPanel/NodeA/Plugs/LineRed/DragPlug" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="ColorRect/RightPanel/NodeB/Plugs/LineWhite/DragPlug" to="ColorRect/RightPanel/NodeB/Plugs/LineWhite/DragPlug" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/RightPanel/NodeB/Plugs/LineWhite/DragPlug" to="ColorRect/RightPanel/NodeB/Plugs/LineWhite/DragPlug" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="ColorRect/RightPanel/NodeB/Plugs/LinePink/DragPlug" to="ColorRect/RightPanel/NodeB/Plugs/LinePink/DragPlug" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/RightPanel/NodeB/Plugs/LinePink/DragPlug" to="ColorRect/RightPanel/NodeB/Plugs/LinePink/DragPlug" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="ColorRect/RightPanel/NodeB/Plugs/LineRed/DragPlug" to="ColorRect/RightPanel/NodeB/Plugs/LineRed/DragPlug" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/RightPanel/NodeB/Plugs/LineRed/DragPlug" to="ColorRect/RightPanel/NodeB/Plugs/LineRed/DragPlug" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="ColorRect/RightPanel/NodeC/Plugs/LineWhite/DragPlug" to="ColorRect/RightPanel/NodeC/Plugs/LineWhite/DragPlug" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/RightPanel/NodeC/Plugs/LineWhite/DragPlug" to="ColorRect/RightPanel/NodeC/Plugs/LineWhite/DragPlug" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="ColorRect/RightPanel/NodeC/Plugs/LinePink/DragPlug" to="ColorRect/RightPanel/NodeC/Plugs/LinePink/DragPlug" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/RightPanel/NodeC/Plugs/LinePink/DragPlug" to="ColorRect/RightPanel/NodeC/Plugs/LinePink/DragPlug" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="ColorRect/RightPanel/NodeC/Plugs/LineRed/DragPlug" to="ColorRect/RightPanel/NodeC/Plugs/LineRed/DragPlug" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/RightPanel/NodeC/Plugs/LineRed/DragPlug" to="ColorRect/RightPanel/NodeC/Plugs/LineRed/DragPlug" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="ColorRect/RightPanel/Init/Plugs/LineWhite/DragPlug" to="ColorRect/RightPanel/Init/Plugs/LineWhite/DragPlug" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/RightPanel/Init/Plugs/LineWhite/DragPlug" to="ColorRect/RightPanel/Init/Plugs/LineWhite/DragPlug" method="_on_mouse_exited"]
+[connection signal="pressed" from="ColorRect/RightPanel/TextureButton" to="ColorRect/RightPanel/TextureButton" method="_on_pressed"]

@@ -1,6 +1,9 @@
-[gd_scene format=3 uid="uid://jbdcx485v76e"]
+[gd_scene load_steps=3 format=3 uid="uid://jbdcx485v76e"]
 
+[ext_resource type="Texture2D" uid="uid://2qb3ttrbyv61" path="res://Sprites/blackTile.png" id="1_42ou4"]
 [ext_resource type="Script" uid="uid://cxcm0bhd0yvms" path="res://Grid/GridTile.gd" id="1_g4bww"]
 
-[node name="GridTile" type="Node2D" unique_id=496984293]
+[node name="GridTile" type="Sprite2D"]
+texture_filter = 1
+texture = ExtResource("1_42ou4")
 script = ExtResource("1_g4bww")

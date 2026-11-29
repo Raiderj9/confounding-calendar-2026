@@ -5,23 +5,23 @@ extends Node2D
 @export var state: int
 @export var linkNode: int
 
-@export_group("References")
-@export var dragPlug: Area2D
-@export var collisionShape: CollisionShape2D
-@export var line: Line2D
-@export var initialPlug: Node2D
+#@export_group("References")
+@onready var dragPlug: Area2D = $DragPlug
+@onready var collisionShape: CollisionShape2D = $DragPlug/CollisionShape2D
+@onready var line: Line2D = $LineMain
+@export var initialPlug: Node2D 
 
 var plugStartPos: Vector2
 var dragStartPos: Vector2
 
 func _ready() -> void:
-	line.width = 5.0
+	#line.width = 5.0
 	
-	plugStartPos = collisionShape.global_position
+	plugStartPos = collisionShape.global_position + Vector2(12, 0)
 	dragStartPos = dragPlug.position
 
 	line.default_color = color
-	collisionShape.debug_color = color
+	#collisionShape.debug_color = color
 
 	if initialPlug:
 		makeHangLine()
@@ -41,7 +41,7 @@ func makeHangLine() -> void:
 	var curve := Curve2D.new()
 
 	var start = line.to_local(plugStartPos)
-	var end = line.to_local(collisionShape.global_position - Vector2(1, 0))
+	var end = line.to_local(collisionShape.global_position + Vector2(12, -1))
 
 	var xAdj: float = abs(end.x - start.x)
 	var yAdj := .5 * xAdj

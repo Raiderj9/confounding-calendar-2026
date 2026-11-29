@@ -1,5 +1,5 @@
 
-extends Control
+extends TextureButton
 class_name TapeController
 
 signal tape_advancing
@@ -7,19 +7,14 @@ signal tape_advancing
 var tape = Array()
 var tapePos = 0
 var tLength = 31
+var advRes #for User input feedback
 
-const TAPE_HEIGHT_RATIO = 0.36
-const TAPE_Y_RATIO = 0.58
+const cellHeight = 3
+const cellWidth = 2
 
-const ARROW_COLOR = Color("#fd0e45")
-const TAPE_BORDER_COLOR = Color("#0a0a16")
-const BORDER_WIDTH = 4.0
-const DIVIDER_WIDTH = 2.5
-
-const ARROW_WIDTH_RATIO = 0.8
-const ARROW_HEIGHT_RATIO = 0.24
-const ARROW_GAP_RATIO = 0.07
-
+const borderColor = Color("#0a0a16")
+const borderWidth = 1
+const dividerWidth = 1
 
 func _ready() -> void:
 	Global.curNode = 1
@@ -30,7 +25,7 @@ func _ready() -> void:
 	tapePos = 15
 	tape[tapePos] = 1
 
-	queue_redraw()
+	iterate()
 
 
 # UNDO SYSTEM
@@ -42,10 +37,8 @@ func get_state() -> Dictionary:
 		"global": Global.get_state()
 	}
 
-
 func save_state() -> Dictionary:
 	return get_state()
-
 
 func restore_state(state: Dictionary) -> void:
 	tape = state["tape"].duplicate()
@@ -53,63 +46,15 @@ func restore_state(state: Dictionary) -> void:
 
 	Global.restore_state(state["global"])
 
-	queue_redraw()
+	iterate()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
-		queue_redraw()
+		iterate()
 
-
-func _draw() -> void:
-	if size.x <= 0 or size.y <= 0:
-		return
-
-	var innerWidth = size.x - BORDER_WIDTH * 2
-	var innerHeight = size.y - BORDER_WIDTH * 2
-	var cellWidth = innerWidth / tLength
-
-	var tapeHeight = innerHeight * TAPE_HEIGHT_RATIO
-	var tapeY = BORDER_WIDTH + innerHeight * TAPE_Y_RATIO
-
-	draw_rect(Rect2(Vector2.ZERO, size), TAPE_BORDER_COLOR, false, BORDER_WIDTH)
-
-	for i in range(tLength):
-		var rect = Rect2(
-			BORDER_WIDTH + i * cellWidth,
-			tapeY,
-			cellWidth,
-			tapeHeight
-		)
-		draw_rect(rect, GetStateColor(tape[i]))
-
-	for i in range(1, tLength):
-		var x = BORDER_WIDTH + i * cellWidth - DIVIDER_WIDTH / 2
-		draw_rect(Rect2(x, tapeY, DIVIDER_WIDTH, tapeHeight), TAPE_BORDER_COLOR)
-
-	draw_rect(
-		Rect2(BORDER_WIDTH, tapeY, innerWidth, tapeHeight),
-		TAPE_BORDER_COLOR,
-		false,
-		BORDER_WIDTH
-	)
-
-	var arrowWidth = cellWidth * ARROW_WIDTH_RATIO
-	var arrowHeight = innerHeight * ARROW_HEIGHT_RATIO
-	var arrowCenter = BORDER_WIDTH + (tapePos + 0.5) * cellWidth
-	var arrowTop = tapeY - arrowHeight - innerHeight * ARROW_GAP_RATIO
-
-	var arrowPoints = PackedVector2Array([
-		Vector2(arrowCenter - arrowWidth * 0.45, arrowTop),
-		Vector2(arrowCenter - arrowWidth * 0.45, arrowTop + arrowHeight * 0.4),
-		Vector2(arrowCenter - arrowWidth * 0.5, arrowTop + arrowHeight * 0.4),
-		Vector2(arrowCenter, arrowTop + arrowHeight),
-		Vector2(arrowCenter + arrowWidth * 0.5, arrowTop + arrowHeight * 0.4),
-		Vector2(arrowCenter + arrowWidth * 0.45, arrowTop + arrowHeight * 0.4),
-		Vector2(arrowCenter + arrowWidth * 0.45, arrowTop)
-	])
-
-	draw_colored_polygon(arrowPoints, ARROW_COLOR)
-
+func iterate() -> void:
+	$tapeTex.queue_redraw()
+	$Arrow.position.x = borderWidth + tapePos * (cellWidth + dividerWidth) + 1 + $tapeTex.position.x
 
 func GetStateColor(state) -> Color:
 	if state == 2:
@@ -125,7 +70,7 @@ func moveTapeLeft() -> void:
 		tapePos = tLength - 1
 
 	tape[tapePos] = (tape[tapePos] + 1) % 3
-	queue_redraw()
+	iterate()
 
 
 func moveTapeRight() -> void:
@@ -134,8 +79,13 @@ func moveTapeRight() -> void:
 		tapePos = 0
 
 	tape[tapePos] = (tape[tapePos] + 1) % 3
-	queue_redraw()
+	iterate()
 
+func _on_pressed() -> void:
+#	if player.is_moving or player.is_dead or "goal" in player.get_collected_items():
+#		return
+#	advRes = advance()
+	Global.undo_controller.move_tape()
 
 func advance() -> int:
 	Global.audio_player.play_machine_activate()

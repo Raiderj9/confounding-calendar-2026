@@ -1,10 +1,12 @@
-extends ColorRect
+extends Node2D
 
 @export var thisNode : int
+var bulbOffTex = preload("res://Sprites/bulbOff.png")
+var bulbOnTex = preload("res://Sprites/bulbOn.png")
 
 func _physics_process(delta: float) -> void:
 	#var origin: Vector2 = $DragPlug.global_position
 	if Global.curNode == thisNode:
-		color = Color.from_string("#f5fbff",Color.BLACK)
+		self.texture = bulbOnTex
 	else:
-		color = Color.from_string("#272938",Color.BLACK)
+		self.texture = bulbOffTex

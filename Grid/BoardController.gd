@@ -33,8 +33,6 @@ var board_layout = [
 	#[9, 9, 9, 9, 9, 9, 0, 0, 0, 0, 0]
 #]
 func config1():
-	self.tile_size = 48
-	self.grid_origin = Vector2(-250, 40)
 	self.preset_items[0].position = Vector2i(3,1)
 	self.preset_items[1].position = Vector2i(5,2)
 	self.preset_items[2].position = Vector2i(3,8)
@@ -54,8 +52,6 @@ func config1():
 		[9, 9, 9, 9, 9, 9, 1, 2, 1, 2, 1]
 	]
 func config2():
-	self.tile_size = 48
-	self.grid_origin = Vector2(-250, 40)
 	self.preset_items[0].position = Vector2i(9,9)
 	self.preset_items[1].position = Vector2i(6,5)
 	self.preset_items[2].position = Vector2i(9,1)
@@ -75,9 +71,6 @@ func config2():
 		[9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]
 	]
 func config3():
-	self.tile_size = 48
-	self.grid_origin = Vector2(-250, 40)
-
 	self.preset_items[0].position = Vector2i(1, 1)
 	self.preset_items[1].position = Vector2i(5, 3)
 	self.preset_items[2].position = Vector2i(9, 9)
@@ -137,9 +130,9 @@ func build_board():
 
 			var tile = tile_scene.instantiate()
 			tile.tile_type = type
-			tile.tile_colors = tile_colors
+			#tile.tile_colors = tile_colors
 			tile.position = Vector2(x, y) * tile_size - offset + grid_origin
-			tile.tile_size = tile_size * 0.9
+			tile.tile_size = tile_size #* 0.9
 			add_child(tile)
 			tiles.append(tile)
 
@@ -152,7 +145,7 @@ func initialize_items():
 
 		var instance = item.item_scene.instantiate()
 		instance.position = grid_to_world(item.position)
-		instance.scale = Vector2.ONE * (tile_size / 100.0)
+		instance.scale = Vector2.ONE #* (tile_size / 100.0)
 		add_child(instance)
 		instance.visible = item.visible
 		item_instances.append(instance)

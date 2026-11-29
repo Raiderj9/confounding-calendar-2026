@@ -1,20 +1,26 @@
 extends Node2D
 
-var tile_colors: Array[TileColor]
+var redTile = preload("res://Sprites/redTile.png")
+var pinkTile = preload("res://Sprites/pinkTile.png")
+var whiteTile = preload("res://Sprites/whiteTile.png")
+var blackTile = preload("res://Sprites/blackTile.png")
 
-@export var tile_size: float = 64.0
+#var tile_colors: Array[TileColor]
+
+@export var tile_size: float = 16.0
 
 var tile_type: int = 0
 var is_walkable: bool = true
 
-var fill_color: Color
-var border_color: Color
+#var fill_color: Color
+#var border_color: Color
 
 func _ready():
-	var colors = tile_colors[tile_type]
-	border_color = colors.background
-	fill_color = colors.foreground
-	queue_redraw()
+	#var colors = tile_colors[tile_type]
+	#border_color = colors.background
+	#fill_color = colors.foreground
+	changeTile()
+	#queue_redraw()
 	
 
 func can_walk() -> bool:
@@ -26,26 +32,36 @@ func _draw():
 	var thickness = 3.0
 
 	var rect = Rect2(Vector2(-half, -half), Vector2(tile_size, tile_size))
-	draw_rect(rect, fill_color)
+#	draw_rect(rect, fill_color)
 
 	# Top-left
-	draw_line(Vector2(-half, -half), Vector2(-half + corner_length, -half), border_color, thickness)
-	draw_line(Vector2(-half, -half), Vector2(-half, -half + corner_length), border_color, thickness)
+#	draw_line(Vector2(-half, -half), Vector2(-half + corner_length, -half), border_color, thickness)
+#	draw_line(Vector2(-half, -half), Vector2(-half, -half + corner_length), border_color, thickness)
 
 	# Top-right
-	draw_line(Vector2(half, -half), Vector2(half - corner_length, -half), border_color, thickness)
-	draw_line(Vector2(half, -half), Vector2(half, -half + corner_length), border_color, thickness)
+#	draw_line(Vector2(half, -half), Vector2(half - corner_length, -half), border_color, thickness)
+#	draw_line(Vector2(half, -half), Vector2(half, -half + corner_length), border_color, thickness)
 
 	# Bottom-left
-	draw_line(Vector2(-half, half), Vector2(-half + corner_length, half), border_color, thickness)
-	draw_line(Vector2(-half, half), Vector2(-half, half - corner_length), border_color, thickness)
+#	draw_line(Vector2(-half, half), Vector2(-half + corner_length, half), border_color, thickness)
+#	draw_line(Vector2(-half, half), Vector2(-half, half - corner_length), border_color, thickness)
 
 	# Bottom-right
-	draw_line(Vector2(half, half), Vector2(half - corner_length, half), border_color, thickness)
-	draw_line(Vector2(half, half), Vector2(half, half - corner_length), border_color, thickness)
+#	draw_line(Vector2(half, half), Vector2(half - corner_length, half), border_color, thickness)
+#	draw_line(Vector2(half, half), Vector2(half, half - corner_length), border_color, thickness)
 
 func onChangeToState(new_state: int):
 	if tile_type == 0:
 		return
 
 	is_walkable = tile_type != new_state
+
+func changeTile():
+	if tile_type == 1:
+		self.texture = whiteTile
+	elif tile_type == 2:
+		self.texture = pinkTile
+	elif tile_type == 3:
+		self.texture = redTile
+	else:
+		self.texture = blackTile
