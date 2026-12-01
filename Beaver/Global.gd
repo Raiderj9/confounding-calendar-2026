@@ -28,9 +28,6 @@ func initialize():
 	undo_controller = get_tree().get_first_node_in_group("Undo")
 	tape = get_tree().get_first_node_in_group("Tape")
 
-
-# UNDO SYSTEM
-
 func get_state() -> Dictionary:
 	var plugStates = []
 
@@ -51,7 +48,6 @@ func get_state() -> Dictionary:
 		"plugSlots": plugSlots.duplicate()
 	}
 
-
 func restore_state(state: Dictionary) -> void:
 	curNode = state["curNode"]
 
@@ -67,10 +63,17 @@ func restore_state(state: Dictionary) -> void:
 		dragPlug.isLocked = plugState["isLocked"]
 		dragPlug.conNode = plugState["conNode"]
 		dragPlug.conRight = plugState["conRight"]
+
 		dragPlug.resetInteraction()
 
 	isHeld = false
 	heldWire = null
 
-	plugs = get_tree().get_nodes_in_group("Plug")
 	plugSlots = state["plugSlots"].duplicate()
+
+	for slot in get_tree().get_nodes_in_group("Slots"):
+		slot.remove_from_group("Slots")
+
+	for slot in plugSlots:
+		if is_instance_valid(slot):
+			slot.add_to_group("Slots")

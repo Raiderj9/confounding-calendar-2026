@@ -55,8 +55,7 @@ func checkPlug() -> void:
 func resetInteraction() -> void:
 	isPressed = false
 	isMouseIn = false
-	if not isLocked:
-		$Banana.visible = true
+	$Banana.visible = not isLocked
 
 func _on_mouse_entered() -> void:
 	isMouseIn = true
